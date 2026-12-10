@@ -4,6 +4,8 @@
     "https://exemplo.com/contato.html"
   ],
   "aparelhos": ["mobile", "desktop"],
+  "execucoes": 3,
+  "calculo": "mediana",
   "recusamRobos": ["linkedin.com", "instagram.com"],
   "saida": "relatorios"
 }

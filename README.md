@@ -52,6 +52,8 @@ Copy-Item qa.config.exemplo.json qa.config.json
 |---|---|---|
 | `paginas` | páginas auditadas quando nenhuma é passada no comando | — |
 | `aparelhos` | `mobile`, `desktop` ou os dois | os dois |
+| `execucoes` | quantas vezes o Lighthouse roda em cada aparelho (1 a 10) | `3` |
+| `calculo` | como combinar as notas: `mediana` ou `media` | `mediana` |
 | `recusamRobos` | domínios cujos 403/429/999 não contam como link quebrado | `linkedin.com`, `instagram.com` |
 | `saida` | pasta dos relatórios | `relatorios` |
 
@@ -65,6 +67,7 @@ Páginas passadas no comando têm prioridade sobre as do arquivo.
 ## https://seusite.com/
 
 ### mobile
+Mediana de 3 execuções
 Desempenho 100 | Acessibilidade 100 | Práticas recomendadas 100 | SEO 100
 - [performance] Use ciclos de vida eficientes de cache (Economia estimada de 641 KiB)
 - [performance] Melhorar a entrega de imagens (Economia estimada de 70 KiB): figure.portfolio-item > img
@@ -85,7 +88,8 @@ sem erros
 
 - **"Chrome não encontrado"**: instale o Chrome ou defina `CHROME_PATH`.
 - **"site fora do ar ou inacessível"**: confira o endereço. Para um site local, veja se o servidor está rodando.
-- **"Lighthouse não gerou relatório"**: o motivo aparece na mesma linha. As notas variam um pouco entre execuções, então rode de novo antes de se preocupar com diferenças de 1 a 3 pontos.
+- **"Lighthouse não gerou relatório"**: o motivo aparece na mesma linha.
+- **Notas que mudam a cada auditoria**: as notas do Lighthouse variam entre execuções, por isso ele roda 3 vezes e usa a mediana. Quando as notas variam, o resumo mostra cada uma entre parênteses, como `Desempenho 99 (69, 99, 100)`.
 
 ## Licença
 

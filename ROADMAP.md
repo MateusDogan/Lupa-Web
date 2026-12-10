@@ -5,7 +5,7 @@ Ordem de execução. Os números são os da lista original de ideias.
 ## A fazer
 
 - [x] **27** Separar o `qa.js` em módulos (config, lighthouse, html, links, relatório)
-- [ ] **1** Rodar o Lighthouse 3 vezes e usar a mediana
+- [x] **1** Rodar o Lighthouse várias vezes e combinar as notas (`execucoes` e `calculo` no qa.config.json)
 - [ ] **3** Rodar as etapas em paralelo
 - [ ] **4** Métricas principais com números e cores (LCP, CLS, TBT, FCP)
 - [ ] **7** Avisos de acessibilidade que não tiram ponto

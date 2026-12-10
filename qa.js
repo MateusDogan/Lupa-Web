@@ -28,8 +28,8 @@ async function main() {
 
     if (temChrome) {
       for (const modo of cfg.aparelhos) {
-        console.log(`  Lighthouse ${modo}...`);
-        pagina.lighthouse.push(lighthouse.rodar(url, modo, path.join(pasta, `p${i + 1}-${modo}`)));
+        pagina.lighthouse.push(lighthouse.rodarVarias(url, modo, path.join(pasta, `p${i + 1}-${modo}`),
+          cfg.execucoes, cfg.calculo, (k) => console.log(`  Lighthouse ${modo} ${k}/${cfg.execucoes}...`)));
       }
     } else pagina.semChrome = true;
 
