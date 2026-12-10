@@ -15,7 +15,7 @@ if (!globalThis.__qaSite) {
     const nav = performance.getEntriesByType('navigation')[0];
     const aberta = nav?.loadEventEnd ? performance.now() - nav.loadEventEnd : 0;
     medir(dados, { folga: Math.max(0, 3000 - aberta) }).then((r) => {
-      if (!cedo) r.observacao += '; os travamentos do carregamento (TBT) não foram medidos, porque a página já estava aberta: recarregue e audite de novo';
+      r.tarde = !cedo; // o painel recarrega a aba e mede de novo
       responder(r);
     }, (e) => responder({ modo: 'navegador', erro: e.message }));
     return true; // a resposta vem depois

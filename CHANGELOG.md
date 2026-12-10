@@ -3,6 +3,11 @@
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
 
+## 2.1.1
+
+- Extensão: se a página já estava aberta antes da extensão, ela recarrega a aba e mede desde o começo, em vez de pedir para recarregar.
+- Aviso de desempenho da extensão mais curto.
+
 ## 2.1.0
 
 - O terminal usa o mesmo código da extensão: desempenho medido no Chrome e acessibilidade pelo axe-core, sem Lighthouse.

@@ -30,7 +30,21 @@ async function validarHtml(html) {
 }
 
 // Pede a medição de desempenho ao content script da aba (e o injeta, se a aba é anterior à extensão).
+// Se a medição começou tarde (a página já estava aberta), recarrega a aba e mede de novo, desde o começo.
 async function medirNaAba(tabId) {
+  const r = await medirUmaVez(tabId);
+  if (!r?.tarde) return r;
+  await new Promise((pronto) => {
+    const ouvir = (id, info) => { if (id === tabId && info.status === 'complete') { chrome.tabs.onUpdated.removeListener(ouvir); pronto(); } };
+    chrome.tabs.onUpdated.addListener(ouvir);
+    chrome.tabs.reload(tabId, { bypassCache: true });
+  });
+  const nova = await medirUmaVez(tabId);
+  if (nova?.tarde) nova.observacao += '; os travamentos do carregamento (TBT) não foram medidos desde o começo';
+  return nova;
+}
+
+async function medirUmaVez(tabId) {
   const pedir = () => chrome.tabs.sendMessage(tabId, { tipo: 'medir' });
   try {
     return await pedir();
