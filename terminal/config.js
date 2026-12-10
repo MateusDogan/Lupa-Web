@@ -9,20 +9,24 @@ Uso:
   lupa-web                      (lê as páginas do qa.config.json)
 
 Opções:
+  --lighthouse         usa o Lighthouse no lugar da medição própria (mais lento,
+                       com os relatórios HTML completos)
   --site               descobre e audita as outras páginas do site (sitemap ou links internos)
   --config <arquivo>   arquivo de configuração (padrão: qa.config.json, se existir)
   --saida <pasta>      onde gravar os relatórios (padrão: ./relatorios)
   -h, --help           mostra esta ajuda
   -v, --version        mostra a versão
 
-Para cada página: Lighthouse no celular e no desktop, validação do HTML,
-SEO e redes sociais, segurança, conteúdo e arquivos (compressão, cache, tempo).
+Para cada página: desempenho no celular e no computador, medido no Chrome
+simulando um celular lento como o Lighthouse; acessibilidade pelo axe-core;
+validação do HTML, SEO e redes sociais, segurança, conteúdo e arquivos
+(compressão, cache, tempo).
 No fim, a conferência dos links. Grava <saida>/<site>/resumo.md e resultado.json.
 
 O resumo mostra só o que pede ação; use "detalhado": true no qa.config.json
 para ver tudo. O resultado.json sempre traz tudo.
 
-O Lighthouse roda 3 vezes e usa a mediana. Para mudar, use "execucoes" (1 a 10)
+A medição roda 3 vezes e usa a mediana. Para mudar, use "execucoes" (1 a 10)
 e "calculo" ("mediana" ou "media") no qa.config.json.
 
 Precisa do Google Chrome (ou Chromium). Se ele estiver num lugar fora do comum,
@@ -32,7 +36,7 @@ e o resumo traz uma estimativa de desempenho.`;
 function sair(msg) { console.error(`Erro: ${msg}`); process.exit(1); }
 
 const OPCOES_COM_VALOR = ['--config', '--saida'];
-const OPCOES_SEM_VALOR = ['--site'];
+const OPCOES_SEM_VALOR = ['--site', '--lighthouse'];
 
 function lerConfig(args) {
   if (args.includes('-h') || args.includes('--help')) { console.log(AJUDA); process.exit(0); }
@@ -84,6 +88,7 @@ function lerConfig(args) {
     calculo,
     descobrir,
     limitePaginas,
+    lighthouse: opcoes.lighthouse || config.lighthouse === true,
     detalhado: config.detalhado === true,
     recusamRobos: config.recusamRobos || ['linkedin.com', 'instagram.com'],
     saida: path.resolve(opcoes.saida || config.saida || 'relatorios'),

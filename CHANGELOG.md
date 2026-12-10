@@ -2,6 +2,14 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+
+## 2.1.0
+
+- O terminal usa o mesmo código da extensão: desempenho medido no Chrome e acessibilidade pelo axe-core, sem Lighthouse.
+- Celular lento simulado como o Lighthouse: tela de 412 px, processador 4x mais lento e internet 4G lenta; computador com banda larga.
+- `--lighthouse` (ou `"lighthouse": true`) volta a usar o Lighthouse, com os relatórios HTML completos.
+- A medição própria espera os links e as conferências terminarem, para não disputar a internet.
+
 ## 2.0.5
 
 - Ícone igual em todo lugar: só a lupa azul, também na lista de extensões e no README. Um desenho só, em `extensao/icones/icone.svg`.

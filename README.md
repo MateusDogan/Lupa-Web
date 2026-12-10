@@ -4,7 +4,7 @@
 
 Auditoria de qualidade de um site, com um resumo curto em português. Para cada página:
 
-- **Lighthouse** no celular e no desktop: notas de desempenho, acessibilidade, práticas recomendadas e SEO, métricas principais (FCP, LCP, TBT, CLS, SI) e a lista do que melhorar. Roda 3 vezes e usa a mediana;
+- **notas como as do Lighthouse** (Desempenho, Acessibilidade, Melhores práticas e SEO), com o mesmo código da extensão: o desempenho é medido no Chrome simulando um celular lento e um computador, a acessibilidade vem do axe-core. Roda 3 vezes e usa a mediana. Com `--lighthouse`, usa o próprio Lighthouse;
 - **HTML**: validação com o html-validate;
 - **SEO e redes sociais**: título, descrição, canonical, Open Graph, favicon, robots.txt, sitemap e schema.org;
 - **segurança**: HTTPS, vencimento do certificado, cabeçalhos de segurança e conteúdo misto;
@@ -24,7 +24,7 @@ A ferramenta só mede, não altera o site.
   $env:CHROME_PATH = "C:\caminho\para\chrome.exe"
   ```
 
-  Sem Chrome, a ferramenta avisa, pula o Lighthouse e faz o resto. No lugar das notas, o resumo traz uma estimativa de desempenho calculada a partir dos arquivos.
+  Sem Chrome, a ferramenta avisa, pula as medições no Chrome e faz o resto. No lugar das notas, o resumo traz uma estimativa de desempenho calculada a partir dos arquivos.
 
 ## Instalação
 
@@ -57,6 +57,7 @@ node qa.js https://seusite.com
 node qa.js https://seusite.com/ https://seusite.com/contato.html
 node qa.js https://seusite.com/ --site
 node qa.js http://localhost:8080/ --saida C:\auditorias
+node qa.js https://seusite.com --lighthouse
 node qa.js --help
 ```
 
@@ -64,7 +65,20 @@ node qa.js --help
 - O resultado vai para `relatorios/<site>/`:
   - `resumo.md`, o resumo para ler;
   - `resultado.json`, com tudo o que foi medido, para outras ferramentas;
-  - `pN-mobile.report.html` e `pN-desktop.report.html`, os relatórios completos do Lighthouse.
+  - com `--lighthouse`, também `pN-mobile.report.html` e `pN-desktop.report.html`, os relatórios completos do Lighthouse.
+
+## Celular lento: medição própria ou Lighthouse
+
+Por padrão, o terminal abre o Chrome e carrega a página com a mesma lentidão que o Lighthouse usa:
+
+| | Tela | Processador | Internet |
+|---|---|---|---|
+| 📱 Celular | 412 px (Moto G Power) | 4x mais lento | 4G lenta: 150 ms, 1,6 Mbit/s |
+| 🖥️ Computador | 1350 px | normal | banda larga: 40 ms, 10 Mbit/s |
+
+A lentidão é aplicada de verdade, como no modo `devtools` do Lighthouse. O Lighthouse padrão faz diferente: carrega rápido e *calcula* como seria num celular lento, o que costuma dar notas mais altas. No site do IGA, por exemplo: medição própria 66 no celular, Lighthouse em modo `devtools` 63 a 70, Lighthouse padrão 100.
+
+Use `--lighthouse` quando quiser a nota oficial do Lighthouse e os relatórios HTML completos dele.
 
 ## Configuração (opcional)
 
@@ -78,7 +92,8 @@ Copy-Item qa.config.exemplo.json qa.config.json
 |---|---|---|
 | `paginas` | páginas auditadas quando nenhuma é passada no comando | — |
 | `aparelhos` | `mobile`, `desktop` ou os dois | os dois |
-| `execucoes` | quantas vezes o Lighthouse roda em cada aparelho (1 a 10) | `3` |
+| `execucoes` | quantas vezes a medição roda em cada aparelho (1 a 10) | `3` |
+| `lighthouse` | o mesmo que `--lighthouse` | `false` |
 | `calculo` | como combinar as notas: `mediana` ou `media` | `mediana` |
 | `detalhado` | `true` mostra tudo no resumo, inclusive o que está ok e as métricas | `false` |
 | `descobrir` | o mesmo que `--site` | `false` |
@@ -144,7 +159,7 @@ Quando uma métrica não está verde, ela aparece explicada:
 
 <img src="extensao/icones/icone-48.png" width="48" align="right" alt="Ícone da extensão">
 
-Uma versão da auditoria que roda direto no Chrome, na página aberta. Ela usa o mesmo núcleo do terminal, mas sem Lighthouse: o desempenho é medido na própria aba.
+Uma versão da auditoria que roda direto no Chrome, na página aberta, com o mesmo código do terminal.
 
 **Instalar** (sem publicar na loja):
 
@@ -171,7 +186,7 @@ No painel:
 - **Melhores práticas** e **SEO**: pelas conferências próprias, com os pesos do Lighthouse para o que dá para conferir sem ele (HTTPS, redirecionamento, doctype, codificação e arquivos que abrem; indexação, título, descrição, texto dos links, links rastreáveis, robots.txt, `alt` e canonical).
 
 **Diferenças para o terminal:**
-- desempenho medido na sua máquina e na sua internet, sem simular um celular lento;
+- desempenho medido na sua máquina e na sua internet, sem simular um celular lento (o terminal simula);
 - Melhores práticas e SEO com menos critérios que o Lighthouse;
 - sem o vencimento do certificado;
 - só a página aberta (sem `--site`).
@@ -182,7 +197,7 @@ No painel:
 
 ```
 lib/        núcleo: HTML, SEO, segurança, conteúdo, arquivos, links, desempenho na aba, relatório (Node e navegador)
-terminal/   só no terminal: configuração, Chrome, Lighthouse, certificado
+terminal/   só no terminal: configuração, Chrome com celular lento simulado, Lighthouse, certificado
 qa.js       terminal: junta tudo e grava os arquivos
 extensao/   extensão do Chrome; extensao/pronta/ é a versão montada (fora do Git)
 ```
@@ -191,8 +206,8 @@ extensao/   extensão do Chrome; extensao/pronta/ é a versão montada (fora do 
 
 - **"Chrome não encontrado"**: instale o Chrome ou defina `CHROME_PATH`.
 - **"site fora do ar ou inacessível"**: confira o endereço. Para um site local, veja se o servidor está rodando.
-- **"Lighthouse não gerou relatório"**: o motivo aparece na mesma linha.
-- **Notas que mudam a cada auditoria**: as notas do Lighthouse variam entre execuções, por isso ele roda 3 vezes e usa a mediana. Quando variam mais de 5 pontos, o resumo mostra cada uma, como `Desempenho 99 (variou: 69, 99, 100)`.
+- **"não foi possível medir"** ou **"Lighthouse não gerou relatório"**: o motivo aparece na mesma linha.
+- **Notas que mudam a cada auditoria**: as notas de desempenho variam entre execuções, por isso a medição roda 3 vezes e usa a mediana. Quando variam mais de 5 pontos, o resumo mostra cada uma, como `Desempenho 99 (variou: 69, 99, 100)`.
 
 ## Limitações
 

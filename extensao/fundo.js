@@ -4,7 +4,7 @@ import { baixar } from '../lib/rede.js';
 import { conferirPagina } from '../lib/auditoria.js';
 import * as links from '../lib/links.js';
 import { lerConfiguracoes } from './configuracoes.js';
-import { REGRAS, resumirAxe } from '../lib/acessibilidade.js';
+import { REGRAS, resumirAxe, rodarAxe } from '../lib/acessibilidade.js';
 
 // O html-validate não roda aqui (o Chrome proíbe gerar código no service worker):
 // a validação vai para uma página isolada, hospedada num documento invisível.
@@ -51,15 +51,7 @@ async function acessibilidadeNaAba(tabId) {
     const [{ result }] = await chrome.scripting.executeScript({
       target: { tabId },
       args: [REGRAS],
-      func: async (regras) => {
-        const axe = globalThis.__qaAxe;
-        const existem = new Set(axe.getRules().map((r) => r.ruleId));
-        const r = await axe.run(document, { runOnly: { type: 'rule', values: regras.filter((x) => existem.has(x)) }, resultTypes: ['violations'] });
-        return {
-          violations: r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.map((n) => ({ target: n.target })) })),
-          passes: r.passes.map((p) => ({ id: p.id })),
-        };
-      },
+      func: rodarAxe,
     });
     return resumirAxe(result);
   } catch (e) {

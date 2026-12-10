@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { combinar } from '../lib/util.js';
 
 const cli = fileURLToPath(import.meta.resolve('lighthouse/cli/index.js'));
 
@@ -66,13 +67,6 @@ async function rodar(url, modo, base, chrome) {
     modo, aviso: rel.runtimeError?.message || null, versaoChrome: rel.environment?.hostUserAgent?.match(/Chrome\/(\d+)/)?.[1] || null,
     notas, metricas, problemas, conferirAMao,
   };
-}
-
-function combinar(valores, calculo) {
-  if (calculo === 'media') return valores.reduce((a, b) => a + b, 0) / valores.length;
-  const v = [...valores].sort((a, b) => a - b);
-  const m = Math.floor(v.length / 2);
-  return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2;
 }
 
 // Roda o Lighthouse n vezes e combina notas e métricas (mediana ou média).
