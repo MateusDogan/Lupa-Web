@@ -4,46 +4,97 @@
   <meta charset="utf-8">
   <title>qa-site</title>
   <style>
-    :root { --borda: #d0d7de; --suave: #59636e; --azul: #1f6feb; }
-    body { width: 480px; margin: 0; font: 13px/1.5 system-ui, sans-serif; color: #1f2328; }
-    body.aba { width: auto; max-width: 860px; margin: 0 auto; font-size: 14px; }
-    header { position: sticky; top: 0; background: #fff; display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--borda); z-index: 1; }
-    header h1 { font-size: 15px; margin: 0; flex: 1; }
-    button { font: inherit; padding: 5px 10px; border: 1px solid var(--borda); border-radius: 6px; background: #f6f8fa; color: inherit; cursor: pointer; }
-    button.principal { border-color: var(--azul); background: var(--azul); color: #fff; }
-    button:disabled { opacity: .5; cursor: default; }
-    button.icone { padding: 5px 8px; }
-    #endereco { padding: 8px 14px 0; color: var(--suave); word-break: break-all; font-size: 12px; }
-    #estado { padding: 8px 14px; color: var(--suave); }
+    :root {
+      --texto: #1f2328; --suave: #59636e; --borda: #e3e6ea; --fundo: #f6f8fa; --azul: #1a73e8;
+      --bom: #0cce6b; --bom-texto: #008a3e; --bom-fundo: #e6f8ee;
+      --medio: #ffa400; --medio-texto: #b25e00; --medio-fundo: #fff4e0;
+      --ruim: #ff4e42; --ruim-texto: #c5221f; --ruim-fundo: #fdecea;
+      --vazio: #c4c9cf;
+    }
+    * { box-sizing: border-box; }
+    body { width: 500px; margin: 0; font: 13px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--texto); background: var(--fundo); }
+    body.aba { width: auto; max-width: 900px; margin: 0 auto; font-size: 14px; }
+
+    header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #fff; border-bottom: 1px solid var(--borda); }
+    .marca { display: flex; align-items: center; gap: 8px; flex: 1; font-weight: 700; font-size: 15px; }
+    .marca svg { flex: none; }
+    button { font: inherit; padding: 6px 12px; border: 1px solid var(--borda); border-radius: 8px; background: #fff; color: inherit; cursor: pointer; }
+    button:hover:not(:disabled) { background: var(--fundo); }
+    button.principal { border-color: var(--azul); background: var(--azul); color: #fff; font-weight: 600; }
+    button.principal:hover:not(:disabled) { background: #1765cc; }
+    button:disabled { opacity: .55; cursor: default; }
+    button.icone { padding: 6px 9px; }
+
+    main { padding: 12px 14px 18px; display: grid; gap: 12px; }
+    #endereco { color: var(--suave); font-size: 12px; word-break: break-all; }
     #estado:empty { display: none; }
-    #acoes { display: flex; gap: 6px; padding: 0 14px 8px; }
+    #estado { color: var(--suave); }
+    .carregando { display: flex; align-items: center; gap: 10px; padding: 18px; background: #fff; border: 1px solid var(--borda); border-radius: 12px; }
+    .roda { width: 18px; height: 18px; border: 3px solid var(--borda); border-top-color: var(--azul); border-radius: 50%; animation: gira .8s linear infinite; }
+    @keyframes gira { to { transform: rotate(360deg); } }
+
+    .cartao { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 14px; }
+    .notas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
+    .nota { display: grid; justify-items: center; gap: 4px; font-size: 12px; color: var(--suave); }
+    body.aba .nota { font-size: 13px; }
+    .nota strong { color: var(--texto); font-weight: 500; }
+    .aparelho { margin: 10px 0 6px; font-size: 12px; color: var(--suave); text-align: center; }
+    .aparelho:first-child { margin-top: 0; }
+    .avisos { margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--borda); list-style: none; color: var(--suave); font-size: 12px; }
+    .avisos li + li { margin-top: 4px; }
+    .legenda { display: flex; justify-content: center; gap: 14px; margin-top: 10px; font-size: 11px; color: var(--suave); }
+    .legenda span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
+    .legenda .l-ruim::before { background: var(--ruim); }
+    .legenda .l-medio::before { background: var(--medio); }
+    .legenda .l-bom::before { background: var(--bom); }
+
+    #acoes { display: flex; flex-wrap: wrap; gap: 6px; }
     #acoes[hidden] { display: none; }
-    #relatorio { padding: 0 14px 16px; }
-    #relatorio h1 { display: none; }
-    #relatorio h2 { font-size: 14px; margin: 16px 0 4px; padding-top: 10px; border-top: 1px solid var(--borda); word-break: break-all; }
-    #relatorio h3 { font-size: 13px; margin: 12px 0 2px; color: var(--suave); text-transform: uppercase; letter-spacing: .03em; }
-    #relatorio p { margin: 2px 0; }
-    #relatorio ul { margin: 2px 0; padding-left: 18px; }
-    #relatorio li { margin: 2px 0; }
-    #relatorio .notas { font-weight: 600; }
-    #relatorio .ok { color: #1a7f37; font-weight: 600; }
-    #relatorio a { color: var(--azul); word-break: break-all; }
+    #acoes button { font-size: 12px; padding: 5px 10px; }
+
+    .categoria h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 14px; }
+    .categoria h2 .valor { margin-left: auto; font-size: 13px; font-weight: 700; padding: 1px 8px; border-radius: 10px; }
+    .bom .valor { color: var(--bom-texto); background: var(--bom-fundo); }
+    .medio .valor { color: var(--medio-texto); background: var(--medio-fundo); }
+    .ruim .valor { color: var(--ruim-texto); background: var(--ruim-fundo); }
+    .bolinha { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--vazio); }
+    .bom .bolinha { background: var(--bom); }
+    .medio .bolinha { background: var(--medio); }
+    .ruim .bolinha { background: var(--ruim); }
+    .categoria ul { list-style: none; margin: 0; padding: 0; }
+    .categoria li { display: flex; gap: 8px; padding: 7px 0; border-top: 1px solid var(--borda); word-break: break-word; }
+    .categoria li:first-child { border-top: 0; padding-top: 0; }
+    .categoria li .ic { flex: none; width: 18px; text-align: center; }
+    .categoria h3 { margin: 12px 0 6px; font-size: 12px; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; }
+    .categoria p { margin: 0 0 6px; color: var(--suave); }
+    .tudo-certo { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--suave); }
+    .chip { padding: 3px 10px; border-radius: 12px; background: var(--bom-fundo); color: var(--bom-texto); font-weight: 600; font-size: 12px; }
+    a { color: var(--azul); word-break: break-all; }
+
+    /* resumo detalhado (texto do terminal formatado) */
+    #detalhado h1 { display: none; }
+    #detalhado h2 { font-size: 14px; margin: 16px 0 4px; padding-top: 10px; border-top: 1px solid var(--borda); word-break: break-all; }
+    #detalhado h2:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+    #detalhado h3 { font-size: 12px; margin: 12px 0 2px; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; }
+    #detalhado p { margin: 2px 0; }
+    #detalhado ul { margin: 2px 0; padding-left: 18px; }
+    #detalhado .destaque { font-weight: 600; }
   </style>
 </head>
 <body>
   <header>
-    <h1>qa-site</h1>
+    <div class="marca">
+      <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="#0cce6b" stroke-width="3" stroke-dasharray="47 63" transform="rotate(-90 12 12)"/><circle cx="12" cy="12" r="10" fill="none" stroke="#ffa400" stroke-width="3" stroke-dasharray="10 63" stroke-dashoffset="-48" transform="rotate(-90 12 12)"/></svg>
+      qa-site
+    </div>
     <button id="auditar" class="principal">Auditar esta página</button>
-    <button id="opcoes" class="icone" title="Opções">⚙</button>
+    <button id="opcoes" class="icone" title="Opções" aria-label="Opções">⚙</button>
   </header>
-  <div id="endereco"></div>
-  <div id="estado"></div>
-  <div id="acoes" hidden>
-    <button id="baixarMd">Baixar resumo.md</button>
-    <button id="baixarJson">Baixar resultado.json</button>
-    <button id="emAba">Abrir em uma aba</button>
-  </div>
-  <div id="relatorio"></div>
+  <main>
+    <div id="endereco"></div>
+    <div id="estado"></div>
+    <div id="conteudo"></div>
+  </main>
   <script type="module" src="painel.js"></script>
 </body>
 </html>

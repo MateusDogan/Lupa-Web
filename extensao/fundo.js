@@ -4,6 +4,7 @@ import { baixar } from '../lib/rede.js';
 import { conferirPagina } from '../lib/auditoria.js';
 import * as links from '../lib/links.js';
 import { lerConfiguracoes } from './configuracoes.js';
+import { REGRAS, resumirAxe } from '../lib/acessibilidade.js';
 
 // O html-validate não roda aqui (o Chrome proíbe gerar código no service worker):
 // a validação vai para uma página isolada, hospedada num documento invisível.
@@ -43,6 +44,29 @@ async function medirNaAba(tabId) {
   }
 }
 
+// Acessibilidade pelo axe-core, injetado na aba (precisa da página de verdade, depois do JavaScript).
+async function acessibilidadeNaAba(tabId) {
+  try {
+    await chrome.scripting.executeScript({ target: { tabId }, files: ['axe.js'] });
+    const [{ result }] = await chrome.scripting.executeScript({
+      target: { tabId },
+      args: [REGRAS],
+      func: async (regras) => {
+        const axe = globalThis.__qaAxe;
+        const existem = new Set(axe.getRules().map((r) => r.ruleId));
+        const r = await axe.run(document, { runOnly: { type: 'rule', values: regras.filter((x) => existem.has(x)) }, resultTypes: ['violations'] });
+        return {
+          violations: r.violations.map((v) => ({ id: v.id, impact: v.impact, help: v.help, nodes: v.nodes.map((n) => ({ target: n.target })) })),
+          passes: r.passes.map((p) => ({ id: p.id })),
+        };
+      },
+    });
+    return resumirAxe(result);
+  } catch (e) {
+    return { erro: `não foi possível conferir nesta aba (${e.message})` };
+  }
+}
+
 async function auditar(tabId, url) {
   const versao = navigator.userAgent.match(/Chrome\/(\d+)/)?.[1] || null;
   const resultado = { data: new Date().toISOString(), origem: 'extensao', chrome: { versao }, paginas: [], links: null };
@@ -55,13 +79,16 @@ async function auditar(tabId, url) {
     resultado.links = { erro: 'a página não abriu' };
     return resultado;
   }
-  const [conferencias, lk, desempenho] = await Promise.all([
+  const { recusamRobos } = await lerConfiguracoes();
+  const [conferencias, lk, [desempenho, acessibilidade]] = await Promise.all([
     conferirPagina(url, b, { validarHtml }),
-    links.conferir([{ url: b.url || url, html: b.html }], (await lerConfiguracoes()).recusamRobos),
-    medirNaAba(tabId),
+    links.conferir([{ url: b.url || url, html: b.html }], recusamRobos),
+    // o axe ocupa a página: roda depois da medição de desempenho, para não contar como travamento
+    medirNaAba(tabId).then(async (d) => [d, await acessibilidadeNaAba(tabId)]),
   ]);
   Object.assign(p, conferencias);
   p.lighthouse.push(desempenho);
+  p.acessibilidade = acessibilidade;
   resultado.links = lk;
   return resultado;
 }

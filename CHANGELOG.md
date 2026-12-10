@@ -2,6 +2,17 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 2.0.0
+
+- **Resumo no formato do Lighthouse**: tabela com as notas de Desempenho, Acessibilidade, Melhores práticas e SEO (celular e computador) e, embaixo, só as categorias com algo a corrigir. Os problemas do Lighthouse e das conferências próprias ficam juntos na categoria certa, sem repetição. A seção "Site" virou "Todo o site".
+- **Extensão com design novo**: notas em círculos como no Lighthouse, um cartão por categoria com problemas e "Sem problemas" para o resto.
+- **Extensão com as quatro notas**: acessibilidade pelo axe-core (o motor do Lighthouse, com os mesmos pesos); Melhores práticas e SEO pelas conferências próprias, com os pesos do Lighthouse.
+- Sem Chrome, o terminal também mostra as notas próprias de Melhores práticas e SEO.
+- Conferências novas: `<!doctype html>`, codificação de caracteres, redirecionamento de http para https, links com texto genérico ("clique aqui") e links que os buscadores não conseguem seguir.
+- Cada item das conferências tem um `id` no `resultado.json`.
+- O TBT medido na aba só conta o carregamento (até 5 s depois da carga).
+- axe-core como dependência de desenvolvimento (vai só dentro da extensão). A extensão é montada compactada (minificada).
+
 ## 1.9.0
 
 - Extensão: resumo formatado no painel (títulos, ícones, notas em destaque, links clicáveis).

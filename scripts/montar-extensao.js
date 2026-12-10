@@ -7,14 +7,14 @@ import { build } from 'esbuild';
 const raiz = fileURLToPath(new URL('../', import.meta.url));
 const fonte = `${raiz}extensao/`;
 const saida = `${fonte}pronta/`;
-const comum = { bundle: true, platform: 'browser', target: 'chrome120', absWorkingDir: raiz, outdir: saida, logLevel: 'warning', legalComments: 'none' };
+const comum = { bundle: true, platform: 'browser', target: 'chrome120', absWorkingDir: raiz, outdir: saida, logLevel: 'warning', legalComments: 'none', minify: true };
 
 fs.rmSync(saida, { recursive: true, force: true });
 fs.mkdirSync(saida, { recursive: true });
 
 // service worker e painel aceitam módulos; o content script não
 await build({ ...comum, format: 'esm', entryPoints: { fundo: 'extensao/fundo.js', painel: 'extensao/painel.js', fora: 'extensao/fora.js', validador: 'extensao/validador.js', opcoes: 'extensao/opcoes.js' } });
-await build({ ...comum, format: 'iife', entryPoints: { pagina: 'extensao/pagina.js' } });
+await build({ ...comum, format: 'iife', entryPoints: { pagina: 'extensao/pagina.js', axe: 'extensao/axe.js' } });
 
 const { version } = JSON.parse(fs.readFileSync(`${raiz}package.json`, 'utf8'));
 const manifest = JSON.parse(fs.readFileSync(`${fonte}manifest.json`, 'utf8'));

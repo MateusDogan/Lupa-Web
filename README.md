@@ -111,46 +111,45 @@ Páginas passadas no comando têm prioridade sobre as do arquivo.
 
 ## Exemplo de resumo
 
-Por padrão, o resumo mostra só o que pede ação:
+O resumo segue o Lighthouse: as quatro notas (Desempenho, Acessibilidade, Melhores práticas e SEO) e, embaixo, só as categorias que têm algo a corrigir. Categoria sem problema aparece só na nota.
 
 ```markdown
-# Auditoria 10/12/2026, 15:10:54
-
-- Chrome 158
+# Auditoria 10/12/2026, 17:37:32
 
 ## https://seusite.com/
 
-### mobile
-Desempenho 100 | Acessibilidade 100 | Práticas recomendadas 100 | SEO 100
-- Melhorar a entrega de imagens (Economia estimada de 19 KiB): article#design-grafico > img.service-photo
+| | Desempenho | Acessibilidade | Melhores práticas | SEO |
+|---|:-:|:-:|:-:|:-:|
+| 📱 Celular | 🟢 100 | 🟢 100 | 🟢 100 | 🟢 100 |
+| 🖥️ Computador | 🟢 100 | 🟢 100 | 🟢 100 | 🟢 100 |
 
-### desktop
-Desempenho 100 | Acessibilidade 100 | Práticas recomendadas 100 | SEO 100
+### 🟢 Desempenho
+- ⚠️ Melhorar a entrega de imagens (Economia estimada de 19 KiB): article#design-grafico > img.service-photo
+- ⚠️ 16 imagem(ns) sem width e height (o layout pode pular enquanto carregam): fachada-1440.webp e mais 15
 
-### Conteúdo
-- ⚠️ 16 imagem(ns) sem width e height (o layout pode pular enquanto carregam)
+✅ Sem problemas: Acessibilidade, Melhores práticas, SEO
 
-✅ Sem problemas: HTML, SEO e redes sociais, Arquivos
+## Todo o site
 
-## Site
-- ℹ️ Limitações da hospedagem, que o site não consegue corrigir:
-  - 49 de 49 arquivo(s) com cache menor que uma semana
+### Limitações da hospedagem
+O site não consegue corrigir:
+- ℹ️ 49 de 49 arquivo(s) com cache menor que uma semana
 
 ## Links
-73 conferidos, 0 com falha
+✅ 70 conferidos, nenhum com falha
 ```
 
-✅ ok · ⚠️ vale corrigir · ❌ problema · ℹ️ informação
+🟢 90–100 · 🟡 50–89 · 🔴 0–49 · ✅ ok · ⚠️ vale corrigir · ❌ problema · ℹ️ informação
 
-O que o resumo padrão deixa de fora:
-- os itens que estão ok;
-- as métricas verdes;
-- a nota de "Navegação agêntica";
-- os diagnósticos do Lighthouse sem economia estimada;
-- as linhas informativas;
-- a lista de problemas do desktop, quando ele não é pior que o celular.
+Cada problema vai para a sua categoria, venha do Lighthouse ou das conferências próprias:
+- **Desempenho**: métricas abaixo do verde, sugestões do Lighthouse com economia estimada, compressão, cache, imagens sem tamanho;
+- **Acessibilidade**: o que o Lighthouse reprova (contraste, rótulos, nomes de botões...), imagens sem `alt`, h1 e ordem dos títulos;
+- **Melhores práticas**: HTTPS, redirecionamento de http para https, certificado, `<!doctype>`, codificação, erros de HTML, arquivos que não abrem, cabeçalhos de segurança;
+- **SEO**: título, descrição, canonical, Open Graph, robots.txt, sitemap, schema.org, texto dos links.
 
-Itens que valem para o site todo (robots.txt, sitemap, certificado, cabeçalhos) aparecem uma vez só, na seção "Site". Para ver tudo, use `"detalhado": true`. O `resultado.json` sempre traz tudo.
+Quando o Lighthouse e uma conferência própria apontam a mesma coisa, fica só a própria, que diz qual arquivo ou texto corrigir. Itens que valem para o site todo aparecem uma vez só, em "Todo o site". Para ver tudo, inclusive o que está certo, use `"detalhado": true`. O `resultado.json` sempre traz tudo.
+
+Sem Chrome, a linha de notas vira "🧮 Sem Chrome": desempenho estimado a partir dos arquivos, Melhores práticas e SEO calculadas pelas conferências próprias (veja abaixo) e acessibilidade em branco.
 
 Quando uma métrica não está verde, ela aparece explicada:
 
@@ -185,8 +184,16 @@ No painel:
 
 **Atualizar:** depois de `git pull` ou de mudar o código, rode `npm.cmd run extensao` de novo e clique em ↻ na extensão, em `chrome://extensions`. A pasta `extensao/pronta` precisa continuar no lugar.
 
+**As notas na extensão** (não há Lighthouse lá):
+- **Desempenho**: medido na própria aba (FCP, LCP, TBT, CLS), com as curvas e os pesos do Lighthouse;
+- **Acessibilidade**: pelo axe-core, o mesmo motor que o Lighthouse usa, com os mesmos pesos;
+- **Melhores práticas** e **SEO**: pelas conferências próprias, com os pesos do Lighthouse para o que dá para conferir sem ele (HTTPS, redirecionamento, doctype, codificação e arquivos que abrem; indexação, título, descrição, texto dos links, links rastreáveis, robots.txt, `alt` e canonical).
+
+Numa página de teste, deram Acessibilidade 63 e SEO 73, contra 59 e 73 do Lighthouse.
+
 **Diferenças para o terminal:**
-- desempenho medido na sua máquina e na sua internet, sem as notas de acessibilidade, práticas recomendadas e SEO do Lighthouse;
+- desempenho medido na sua máquina e na sua internet, sem simular um celular lento;
+- Melhores práticas e SEO com menos critérios que o Lighthouse;
 - sem o vencimento do certificado;
 - só a página aberta (sem `--site`).
 
