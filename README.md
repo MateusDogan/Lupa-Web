@@ -29,36 +29,13 @@ A ferramenta só mede, não altera o site.
 ## Instalação
 
 ```powershell
-git clone https://github.com/MateusDogan/lupa-web.git lupa-web
+git clone https://github.com/MateusDogan/Lupa-Web.git lupa-web
 cd lupa-web
 npm install
+node qa.js https://seusite.com
 ```
 
-Para ter o comando `lupa-web` em qualquer pasta, rode `npm link` dentro da pasta.
-
-## Passo a passo (primeira vez)
-
-1. Instale o [Node.js](https://nodejs.org) (versão LTS) e o Google Chrome.
-2. Abra o PowerShell (ou o Terminal) e baixe a ferramenta:
-
-   ```powershell
-   git clone https://github.com/MateusDogan/lupa-web.git lupa-web
-   cd lupa-web
-   npm install
-   ```
-
-3. Rode a auditoria do seu site:
-
-   ```powershell
-   node qa.js https://seusite.com
-   ```
-
-   Ela leva de 1 a 3 minutos e mostra o andamento na tela.
-4. Abra o resultado: `relatorios\seusite.com\resumo.md`. Os detalhes de desempenho estão nos arquivos `.report.html`, que abrem no navegador:
-
-   ```powershell
-   start relatorios\seusite.com\p1-mobile.report.html
-   ```
+A auditoria leva de 1 a 3 minutos. O resultado fica em `relatorios\seusite.com\resumo.md`. Para ter o comando `lupa-web` em qualquer pasta, rode `npm link`.
 
 ## No dia a dia
 
@@ -193,8 +170,6 @@ No painel:
 - **Acessibilidade**: pelo axe-core, o mesmo motor que o Lighthouse usa, com os mesmos pesos;
 - **Melhores práticas** e **SEO**: pelas conferências próprias, com os pesos do Lighthouse para o que dá para conferir sem ele (HTTPS, redirecionamento, doctype, codificação e arquivos que abrem; indexação, título, descrição, texto dos links, links rastreáveis, robots.txt, `alt` e canonical).
 
-Numa página de teste, deram Acessibilidade 63 e SEO 73, contra 59 e 73 do Lighthouse.
-
 **Diferenças para o terminal:**
 - desempenho medido na sua máquina e na sua internet, sem simular um celular lento;
 - Melhores práticas e SEO com menos critérios que o Lighthouse;
@@ -203,22 +178,7 @@ Numa página de teste, deram Acessibilidade 63 e SEO 73, contra 59 e 73 do Light
 
 **Privacidade:** para medir o carregamento desde o começo, a extensão liga a medição de desempenho em toda página http/https que você abre. Essa medição fica na própria aba e só é lida quando você pede a auditoria. Nada é enviado para fora: a extensão só acessa a página auditada e os endereços citados nela.
 
-## Roadmap: versão como extensão do navegador
-
-A ferramenta hoje roda no terminal. Estes são os passos para ela também virar uma extensão do Chrome, aproveitando o mesmo código.
-
-| # | Passo | O que muda | Tamanho |
-|---|---|---|---|
-| 1 | ~~Verificador de links próprio~~ | Feito na 1.5.0: o linkinator, que só roda no Node, saiu. | — |
-| 2 | ~~Separar o núcleo~~ | Feito na 1.6.0: `lib/` só usa o que existe no Node e no navegador; o que é só do terminal (Lighthouse, Chrome, certificado, configuração) está em `terminal/`. | — |
-| 3 | ~~Módulos padrão~~ | Feito na 1.6.0: o projeto usa `import`/`export` (ESM). | — |
-| 4 | ~~Desempenho sem Lighthouse~~ | Feito na 1.7.0: `lib/desempenho.js` mede FCP, LCP, CLS e TBT na própria aba e calcula a nota com as mesmas curvas e pesos do Lighthouse (sem o Speed Index). A medição é a carga real, no seu computador e na sua internet, então costuma sair melhor que o Lighthouse no celular. | — |
-| 5 | ~~Validação de HTML~~ | Feito na 1.6.2 e ajustado na 1.8.0: o html-validate gera código em tempo de execução, o que o Chrome proíbe dentro de extensões; por isso, na extensão ele roda numa página isolada (sandbox). Dá as mesmas regras que no terminal. | — |
-| 6 | ~~Esqueleto da extensão~~ | Feito na 1.8.0: pasta `extensao/`, montada com `npm run extensao`, com o painel e o botão "Auditar esta página". | — |
-| 7 | ~~Relatório na tela~~ | Feito na 1.9.0: resumo formatado no painel, downloads do `resumo.md` e do `resultado.json`, "Abrir em uma aba" e página de opções (detalhado e sites que recusam robôs). | — |
-| 8 | Instalar no Chrome | Sem publicar: em `chrome://extensions`, ligar o **Modo do desenvolvedor** e usar **Carregar sem compactação** com a pasta da extensão. A pasta precisa continuar no lugar; depois de mudar o código, clicar em ↻ na extensão. Publicar na Chrome Web Store fica opcional. | minutos |
-
-Como o código está organizado:
+## Organização do código
 
 ```
 lib/        núcleo: HTML, SEO, segurança, conteúdo, arquivos, links, desempenho na aba, relatório (Node e navegador)
@@ -226,13 +186,6 @@ terminal/   só no terminal: configuração, Chrome, Lighthouse, certificado
 qa.js       terminal: junta tudo e grava os arquivos
 extensao/   extensão do Chrome; extensao/pronta/ é a versão montada (fora do Git)
 ```
-
-O que fica só no terminal:
-- **A nota oficial do Lighthouse e as outras categorias** (acessibilidade, práticas recomendadas): o Lighthouse precisa controlar o Chrome de fora. A extensão tem só a nota de desempenho medida na aba.
-- **O vencimento do certificado:** o navegador não mostra o certificado para extensões.
-- **Os relatórios HTML completos do Lighthouse e as auditorias de várias execuções.**
-
-Os dois modos podem conviver: o mesmo núcleo, com o terminal para a auditoria completa e a extensão para uma conferida rápida na página aberta.
 
 ## Quando algo dá errado
 
@@ -244,7 +197,6 @@ Os dois modos podem conviver: o mesmo núcleo, com o terminal para a auditoria c
 ## Limitações
 
 - A leitura do HTML nas conferências sem Chrome é simples. Conteúdo criado por JavaScript não é visto, e por isso títulos vazios preenchidos depois aparecem só como informação.
-- Os itens do site, como robots.txt, sitemap e certificado, se repetem em cada página.
 - Usa o Chrome instalado no computador. Quando ele se atualiza, as notas podem mudar um pouco; o resumo mostra a versão usada.
 
 ## Licença

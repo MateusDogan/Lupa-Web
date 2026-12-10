@@ -1,6 +1,6 @@
 // Configurações da extensão, guardadas no Chrome (sincronizam entre os seus computadores, se a sincronização estiver ligada).
 // Equivalem às do qa.config.json do terminal.
-export const PADRAO = {
+const PADRAO = {
   detalhado: false,
   recusamRobos: ['linkedin.com', 'instagram.com'],
 };
