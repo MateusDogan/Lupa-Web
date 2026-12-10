@@ -2,6 +2,10 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 2.0.3
+
+- Ícone novo: lupa azul dentro de um anel azul em 4 partes (as 4 notas), com fundo transparente.
+
 ## 2.0.2
 
 - Ícone redesenhado: fundo transparente, lupa no centro e círculo de nota maior e mais fino.

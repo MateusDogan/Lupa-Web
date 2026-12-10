@@ -1,12 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <!-- fundo transparente; cores que aparecem nos temas claro e escuro do Chrome -->
-  <!-- trilha e arco da nota, como os círculos do Lighthouse -->
-  <circle cx="64" cy="64" r="56" fill="none" stroke="#7d8590" stroke-opacity=".35" stroke-width="9"/>
-  <circle cx="64" cy="64" r="56" fill="none" stroke="#0cce6b" stroke-width="9" stroke-linecap="round"
-          stroke-dasharray="262 352" transform="rotate(-90 64 64)"/>
-  <circle cx="64" cy="64" r="56" fill="none" stroke="#ffa400" stroke-width="9" stroke-linecap="round"
-          stroke-dasharray="34 352" stroke-dashoffset="-282" transform="rotate(-90 64 64)"/>
-  <!-- lupa no centro -->
-  <circle cx="58" cy="58" r="19" fill="none" stroke="#4c8bf5" stroke-width="9"/>
-  <line x1="72" y1="72" x2="86" y2="86" stroke="#4c8bf5" stroke-width="11" stroke-linecap="round"/>
+  <!-- fundo transparente; azul que aparece nos temas claro e escuro do Chrome -->
+  <!-- anel em 4 partes: as 4 notas (Desempenho, Acessibilidade, Melhores práticas e SEO) -->
+  <circle cx="64" cy="64" r="57" fill="none" stroke="#4285f4" stroke-width="7" stroke-linecap="round"
+          stroke-dasharray="75.5 14" transform="rotate(-80 64 64)"/>
+  <!-- lupa -->
+  <g stroke="#4285f4" stroke-linecap="round" fill="none">
+    <circle cx="58" cy="58" r="19" stroke-width="9"/>
+    <line x1="72" y1="72" x2="85" y2="85" stroke-width="11"/>
+  </g>
 </svg>
