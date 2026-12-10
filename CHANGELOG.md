@@ -2,6 +2,13 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 1.5.0
+
+- Verificador de links próprio no lugar do linkinator: confere links, imagens, scripts, estilos e iframes com HEAD (e GET quando o servidor não aceita HEAD), oito por vez.
+- Novo: âncoras quebradas (`#secao` que não existe na página).
+- Uma dependência a menos (de 143 para 110 pacotes instalados).
+- Funções comuns em `lib/util.js`; relatório sem trechos repetidos.
+
 ## 1.4.1 — 10/12/2026
 
 - Corrigido: no resumo compacto, uma métrica fora do verde aparecia duas vezes.

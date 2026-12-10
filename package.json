@@ -1,6 +1,6 @@
 {
   "name": "qa-site",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "description": "Auditoria de qualidade de sites: Lighthouse, HTML, SEO, redes sociais, segurança, conteúdo, arquivos e links, com resumo em português.",
   "scripts": {
     "qa": "node qa.js"
@@ -19,8 +19,7 @@
   "dependencies": {
     "chrome-launcher": "^1.2.3",
     "html-validate": "^11.26.0",
-    "lighthouse": "^13.7.0",
-    "linkinator": "^8.1.0"
+    "lighthouse": "^13.7.0"
   },
   "bin": {
     "qa-site": "qa.js"

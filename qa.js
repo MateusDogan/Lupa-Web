@@ -40,7 +40,8 @@ async function main() {
 
   // Três frentes ao mesmo tempo: links, conferências sem Chrome e Lighthouse.
   // O Lighthouse roda uma execução por vez, para uma medição não atrapalhar a outra.
-  const frenteLinks = links.conferir(urls, cfg.recusamRobos).then((r) => { resultado.links = r; console.log('Links conferidos.'); });
+  const frenteLinks = links.conferir(
+    resultado.paginas.flatMap((p, i) => (p.erro ? [] : [{ url: baixadas[i].url || p.url, html: baixadas[i].html }])), cfg.recusamRobos).then((r) => { resultado.links = r; console.log('Links conferidos.'); });
 
   const frenteConferencias = (async () => {
     for (const [i, p] of resultado.paginas.entries()) {

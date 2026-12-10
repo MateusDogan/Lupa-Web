@@ -9,7 +9,7 @@ Auditoria de qualidade de um site, com um resumo curto em português. Para cada 
 - **conteúdo**: imagens sem `alt` ou sem tamanho, h1 e ordem dos títulos;
 - **arquivos**: tempo de resposta, compressão, cache, peso e endereços dentro do CSS.
 
-No fim, confere os **links** (linkinator), separando os quebrados das redes sociais que só recusam robôs.
+No fim, confere os **links**, arquivos e âncoras (`#secao`) com código próprio, separando os quebrados das redes sociais que só recusam robôs.
 
 A ferramenta só mede, não altera o site.
 
