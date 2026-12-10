@@ -6,6 +6,7 @@
   "aparelhos": ["mobile", "desktop"],
   "execucoes": 3,
   "calculo": "mediana",
+  "detalhado": false,
   "descobrir": false,
   "limitePaginas": 20,
   "recusamRobos": ["linkedin.com", "instagram.com"],

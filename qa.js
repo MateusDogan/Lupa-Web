@@ -72,7 +72,7 @@ async function main() {
 
   await Promise.all([frenteLinks, frenteConferencias, frenteLighthouse]);
 
-  const texto = relatorio.markdown(resultado);
+  const texto = relatorio.markdown(resultado, { detalhado: cfg.detalhado });
   fs.writeFileSync(path.join(pasta, 'resumo.md'), texto);
   fs.writeFileSync(path.join(pasta, 'resultado.json'), JSON.stringify(resultado, null, 2));
   console.log('\n' + texto);

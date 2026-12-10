@@ -2,6 +2,21 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 1.4.0 — 10/12/2026
+
+### Mudou
+- O resumo padrão mostra só o que pede ação:
+  - os itens ok viram uma linha "Sem problemas";
+  - as métricas só aparecem quando não estão verdes, explicadas em palavras simples;
+  - saíram a nota de "Navegação agêntica", os diagnósticos do Lighthouse sem economia estimada e as linhas informativas;
+  - o desktop mostra só as notas quando não é pior que o celular;
+  - as notas de cada execução só aparecem quando variam mais de 5 pontos.
+- Itens do site todo (robots.txt, sitemap, certificado, cabeçalhos) aparecem uma vez só, na seção "Site". O que a hospedagem impede de corrigir (como o cache curto do GitHub Pages) vira um bloco "Limitações da hospedagem".
+- "Arquivos mais lentos" passou a ser só informação.
+
+### Novo
+- `"detalhado": true` no `qa.config.json` mostra o resumo completo, como antes.
+
 ## 1.3.0 — 10/12/2026
 
 ### Removido

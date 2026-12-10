@@ -64,6 +64,7 @@ Copy-Item qa.config.exemplo.json qa.config.json
 | `aparelhos` | `mobile`, `desktop` ou os dois | os dois |
 | `execucoes` | quantas vezes o Lighthouse roda em cada aparelho (1 a 10) | `3` |
 | `calculo` | como combinar as notas: `mediana` ou `media` | `mediana` |
+| `detalhado` | `true` mostra tudo no resumo, inclusive o que está ok e as métricas | `false` |
 | `descobrir` | o mesmo que `--site` | `false` |
 | `limitePaginas` | máximo de páginas com `--site` | `20` |
 | `recusamRobos` | domínios cujos 403/429/999 não contam como link quebrado | `linkedin.com`, `instagram.com` |
@@ -73,41 +74,30 @@ Páginas passadas no comando têm prioridade sobre as do arquivo.
 
 ## Exemplo de resumo
 
+Por padrão, o resumo mostra só o que pede ação:
+
 ```markdown
-# Auditoria 10/12/2026, 12:49:31
+# Auditoria 10/12/2026, 15:10:54
 
 - Chrome 158
 
 ## https://seusite.com/
 
 ### mobile
-Mediana de 3 execuções
-Desempenho 99 (100, 99, 97) | Acessibilidade 100 | Práticas recomendadas 100 | SEO 100
+Desempenho 100 | Acessibilidade 100 | Práticas recomendadas 100 | SEO 100
+- Melhorar a entrega de imagens (Economia estimada de 19 KiB): article#design-grafico > img.service-photo
 
-🟢 FCP 1,1 s · 🟢 LCP 1,1 s · 🟢 TBT 53 ms · 🟢 CLS 0,000 · 🟢 SI 1,3 s
-
-- [performance] Use ciclos de vida eficientes de cache (Economia estimada de 451 KiB)
-
-### HTML
-sem erros
-
-### SEO e redes sociais
-- ⚠️ Título com 70 caracteres (ideal de 10 a 60): "..."
-- ✅ Open Graph completo
-- ✅ schema.org: Organization
-
-### Segurança
-- ✅ Certificado vence em 26/02/2027 (78 dias)
-- ⚠️ Cabeçalhos ausentes: Content-Security-Policy, X-Content-Type-Options
+### desktop
+Desempenho 100 | Acessibilidade 100 | Práticas recomendadas 100 | SEO 100
 
 ### Conteúdo
-- ✅ Todas as 49 imagens têm alt
 - ⚠️ 16 imagem(ns) sem width e height (o layout pode pular enquanto carregam)
 
-### Arquivos
-- ✅ Compressão em todos os 21 arquivos de texto (gzip)
-- ⚠️ 49 de 49 arquivo(s) com cache menor que uma semana (ex.: max-age=600)
-- ✅ Os 6 endereços dentro do CSS (imagens, fontes) abrem
+✅ Sem problemas: HTML, SEO e redes sociais, Arquivos
+
+## Site
+- ℹ️ Limitações da hospedagem, que o site não consegue corrigir:
+  - 49 de 49 arquivo(s) com cache menor que uma semana
 
 ## Links
 73 conferidos, 0 com falha
@@ -120,12 +110,32 @@ sem erros
 
 ✅ ok · ⚠️ vale corrigir · ❌ problema · ℹ️ informação
 
+O que o resumo padrão deixa de fora:
+- os itens que estão ok;
+- as métricas verdes;
+- a nota de "Navegação agêntica";
+- os diagnósticos do Lighthouse sem economia estimada;
+- as linhas informativas;
+- a lista de problemas do desktop, quando ele não é pior que o celular.
+
+Itens que valem para o site todo (robots.txt, sitemap, certificado, cabeçalhos) aparecem uma vez só, na seção "Site". Para ver tudo, use `"detalhado": true`. O `resultado.json` sempre traz tudo.
+
+Quando uma métrica não está verde, ela aparece explicada:
+
+| Sigla | O que mede | Bom |
+|---|---|---|
+| FCP | tempo até aparecer qualquer coisa na tela | até 1,8 s |
+| LCP | tempo até aparecer o conteúdo principal | até 2,5 s |
+| TBT | tempo em que a página fica travada, sem responder ao toque | até 200 ms |
+| CLS | quanto o conteúdo pula de lugar enquanto carrega | até 0,1 |
+| SI | tempo até a tela ficar completa | até 3,4 s |
+
 ## Quando algo dá errado
 
 - **"Chrome não encontrado"**: instale o Chrome ou defina `CHROME_PATH`.
 - **"site fora do ar ou inacessível"**: confira o endereço. Para um site local, veja se o servidor está rodando.
 - **"Lighthouse não gerou relatório"**: o motivo aparece na mesma linha.
-- **Notas que mudam a cada auditoria**: as notas do Lighthouse variam entre execuções, por isso ele roda 3 vezes e usa a mediana. Quando as notas variam, o resumo mostra cada uma entre parênteses, como `Desempenho 99 (69, 99, 100)`.
+- **Notas que mudam a cada auditoria**: as notas do Lighthouse variam entre execuções, por isso ele roda 3 vezes e usa a mediana. Quando variam mais de 5 pontos, o resumo mostra cada uma, como `Desempenho 99 (variou: 69, 99, 100)`.
 
 ## Limitações
 
