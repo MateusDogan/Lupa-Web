@@ -2,6 +2,10 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 1.6.1
+
+- A validação de HTML usa a versão para navegador do html-validate, que também roda no Node; os resultados não mudam.
+
 ## 1.6.0
 
 - Núcleo separado do terminal: `lib/` não usa nada exclusivo do Node e pode ser aproveitado numa extensão; configuração, Chrome, Lighthouse e certificado foram para `terminal/`.

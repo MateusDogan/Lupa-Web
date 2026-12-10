@@ -177,7 +177,7 @@ A ferramenta hoje roda no terminal. Estes são os passos para ela também virar 
 | 2 | ~~Separar o núcleo~~ | Feito na 1.6.0: `lib/` só usa o que existe no Node e no navegador; o que é só do terminal (Lighthouse, Chrome, certificado, configuração) está em `terminal/`. | — |
 | 3 | ~~Módulos padrão~~ | Feito na 1.6.0: o projeto usa `import`/`export` (ESM). | — |
 | 4 | Desempenho sem Lighthouse | Medir na própria aba, com a API de desempenho do navegador: LCP, CLS, tempo de travamento (long tasks) e tempo de carga. Dá números reais, mas não a nota de 0 a 100 do Lighthouse. | 1 a 2 dias |
-| 5 | Validação de HTML | O html-validate também roda no navegador: basta empacotá-lo junto. Regras próprias só se quiser tirar a dependência (2 a 4 dias). | meio dia |
+| 5 | Validação de HTML | Em parte na 1.6.1: `lib/html.js` já usa a versão para navegador do html-validate (no terminal os resultados são os mesmos). Falta empacotá-lo junto da extensão com um empacotador (esbuild), no passo 6. | meio dia |
 | 6 | Esqueleto da extensão | `manifest.json` (Manifest V3) com permissão para os sites, um service worker que faz as buscas e um painel (popup ou painel lateral) com o botão "Auditar esta página". | 1 dia |
 | 7 | Relatório na tela | Mostrar o resumo em HTML no painel, com opção de baixar o `resumo.md` e o `resultado.json`. Configurações (`detalhado`, `recusamRobos`) numa página de opções. | 1 dia |
 | 8 | Publicar | Ícones, textos e política de privacidade; enviar para a Chrome Web Store (taxa única de 5 dólares). | meio dia |
