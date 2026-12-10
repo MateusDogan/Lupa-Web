@@ -1,6 +1,6 @@
-<p align="center"><img src="extensao/icones/icone-128.png" width="96" alt="Ícone do qa-site: lupa azul dentro de um anel em 4 partes"></p>
+<p align="center"><img src="extensao/icones/icone-128.png" width="96" alt="Ícone do lupa-web: lupa azul dentro de um anel em 4 partes"></p>
 
-# qa-site
+# lupa-web
 
 Auditoria de qualidade de um site, com um resumo curto em português. Para cada página:
 
@@ -29,12 +29,12 @@ A ferramenta só mede, não altera o site.
 ## Instalação
 
 ```powershell
-git clone https://github.com/MateusDogan/QA-web.git qa-site
-cd qa-site
+git clone https://github.com/MateusDogan/lupa-web.git lupa-web
+cd lupa-web
 npm install
 ```
 
-Para ter o comando `qa-site` em qualquer pasta, rode `npm link` dentro da pasta.
+Para ter o comando `lupa-web` em qualquer pasta, rode `npm link` dentro da pasta.
 
 ## Passo a passo (primeira vez)
 
@@ -42,8 +42,8 @@ Para ter o comando `qa-site` em qualquer pasta, rode `npm link` dentro da pasta.
 2. Abra o PowerShell (ou o Terminal) e baixe a ferramenta:
 
    ```powershell
-   git clone https://github.com/MateusDogan/QA-web.git qa-site
-   cd qa-site
+   git clone https://github.com/MateusDogan/lupa-web.git lupa-web
+   cd lupa-web
    npm install
    ```
 
@@ -62,7 +62,7 @@ Para ter o comando `qa-site` em qualquer pasta, rode `npm link` dentro da pasta.
 
 ## No dia a dia
 
-Dentro da pasta `qa-site`:
+Dentro da pasta `lupa-web`:
 
 ```powershell
 git pull                          # pega a versão mais nova (de vez em quando)
@@ -171,7 +171,7 @@ Uma versão da auditoria que roda direto no Chrome, na página aberta. Ela usa o
 
 **Instalar** (sem publicar na loja):
 
-1. Na pasta do qa-site, monte a extensão:
+1. Na pasta do lupa-web, monte a extensão:
    ```powershell
    npm.cmd run extensao
    ```
@@ -179,7 +179,7 @@ Uma versão da auditoria que roda direto no Chrome, na página aberta. Ela usa o
 2. No Chrome, abra `chrome://extensions` e ligue o **Modo do desenvolvedor**, no canto superior direito.
 3. Clique em **Carregar sem compactação** e escolha a pasta `extensao/pronta`.
 
-**Usar:** abra a página, clique no ícone do qa-site e em **Auditar esta página**. Pode fechar o painel no meio: o resultado fica guardado até você fechar a aba.
+**Usar:** abra a página, clique no ícone do lupa-web e em **Auditar esta página**. Pode fechar o painel no meio: o resultado fica guardado até você fechar a aba.
 
 No painel:
 - **Baixar resumo.md** e **Baixar resultado.json**: os mesmos arquivos que o terminal grava;

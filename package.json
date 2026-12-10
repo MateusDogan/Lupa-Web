@@ -1,5 +1,5 @@
 {
-  "name": "qa-site",
+  "name": "lupa-web",
   "version": "2.0.4",
   "description": "Auditoria de qualidade de sites: Lighthouse, HTML, SEO, redes sociais, segurança, conteúdo, arquivos e links, com resumo em português.",
   "scripts": {
@@ -24,7 +24,7 @@
     "lighthouse": "^13.7.0"
   },
   "bin": {
-    "qa-site": "qa.js"
+    "lupa-web": "qa.js"
   },
   "files": [
     "qa.js",
@@ -37,7 +37,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/MateusDogan/QA-web.git"
+    "url": "git+https://github.com/MateusDogan/lupa-web.git"
   },
   "devDependencies": {
     "axe-core": "^4.14.1",

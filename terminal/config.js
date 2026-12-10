@@ -2,11 +2,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const AJUDA = `qa-site: auditoria de qualidade de um site
+const AJUDA = `lupa-web: auditoria de qualidade de um site
 
 Uso:
-  qa-site <endereço> [outras páginas...] [opções]
-  qa-site                      (lê as páginas do qa.config.json)
+  lupa-web <endereço> [outras páginas...] [opções]
+  lupa-web                      (lê as páginas do qa.config.json)
 
 Opções:
   --site               descobre e audita as outras páginas do site (sitemap ou links internos)
@@ -46,7 +46,7 @@ function lerConfig(args) {
       if (!args[i + 1]) sair(`${a} precisa de um valor`);
       opcoes[a.slice(2)] = args[++i];
     } else if (OPCOES_SEM_VALOR.includes(a)) opcoes[a.slice(2)] = true;
-    else if (a.startsWith('-')) sair(`opção desconhecida: ${a} (veja qa-site --help)`);
+    else if (a.startsWith('-')) sair(`opção desconhecida: ${a} (veja lupa-web --help)`);
     else urls.push(a);
   }
 

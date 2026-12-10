@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "qa-site",
+  "name": "lupa-web",
   "version": "0.0.0",
   "description": "Auditoria da página aberta: desempenho, HTML, SEO, segurança, conteúdo, arquivos e links.",
   "icons": { "16": "icones/icone-16.png", "32": "icones/icone-32.png", "48": "icones/icone-48.png", "128": "icones/icone-128.png" },
@@ -9,7 +9,7 @@
   "background": { "service_worker": "fundo.js", "type": "module" },
   "sandbox": { "pages": ["validador.html"] },
   "options_ui": { "page": "opcoes.html", "open_in_tab": false },
-  "action": { "default_icon": { "16": "icones/icone-16.png", "32": "icones/icone-32.png", "48": "icones/icone-48.png", "128": "icones/icone-128.png" }, "default_popup": "painel.html", "default_title": "qa-site: auditar esta página" },
+  "action": { "default_icon": { "16": "icones/icone-16.png", "32": "icones/icone-32.png", "48": "icones/icone-48.png", "128": "icones/icone-128.png" }, "default_popup": "painel.html", "default_title": "lupa-web: auditar esta página" },
   "content_scripts": [
     { "matches": ["http://*/*", "https://*/*"], "js": ["pagina.js"], "run_at": "document_start" }
   ]
