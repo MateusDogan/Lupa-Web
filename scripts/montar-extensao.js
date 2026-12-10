@@ -22,4 +22,7 @@ manifest.version = version;
 fs.writeFileSync(`${saida}manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`);
 for (const f of ['painel.html', 'fora.html', 'validador.html', 'opcoes.html']) fs.copyFileSync(`${fonte}${f}`, `${saida}${f}`);
 
+fs.mkdirSync(`${saida}icones`, { recursive: true });
+for (const f of fs.readdirSync(`${fonte}icones`).filter((x) => x.endsWith('.png'))) fs.copyFileSync(`${fonte}icones/${f}`, `${saida}icones/${f}`);
+
 console.log(`Extensão ${version} montada em ${saida}`);

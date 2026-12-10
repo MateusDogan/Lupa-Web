@@ -1,10 +1,11 @@
 {
   "name": "qa-site",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Auditoria de qualidade de sites: Lighthouse, HTML, SEO, redes sociais, segurança, conteúdo, arquivos e links, com resumo em português.",
   "scripts": {
     "qa": "node qa.js",
-    "extensao": "node scripts/montar-extensao.js"
+    "extensao": "node scripts/montar-extensao.js",
+    "icones": "node scripts/gerar-icones.js"
   },
   "keywords": [
     "lighthouse",

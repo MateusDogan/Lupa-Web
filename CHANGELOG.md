@@ -2,6 +2,10 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 2.0.1
+
+- Ícone próprio da extensão (barra do Chrome, `chrome://extensions` e topo do painel), desenhado em `extensao/icones/icone.svg`. Para gerar os PNGs de novo depois de mudar o desenho: `npm.cmd run icones`.
+
 ## 2.0.0
 
 - **Resumo no formato do Lighthouse**: tabela com as notas de Desempenho, Acessibilidade, Melhores práticas e SEO (celular e computador) e, embaixo, só as categorias com algo a corrigir. Os problemas do Lighthouse e das conferências próprias ficam juntos na categoria certa, sem repetição. A seção "Site" virou "Todo o site".
