@@ -2,6 +2,12 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 1.6.0
+
+- Núcleo separado do terminal: `lib/` não usa nada exclusivo do Node e pode ser aproveitado numa extensão; configuração, Chrome, Lighthouse e certificado foram para `terminal/`.
+- Módulos padrão (ESM, `import`/`export`) no lugar de `require`.
+- O uso no terminal não muda.
+
 ## 1.5.0
 
 - Verificador de links próprio no lugar do linkinator: confere links, imagens, scripts, estilos e iframes com HEAD (e GET quando o servidor não aceita HEAD), oito por vez.

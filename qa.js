@@ -1,19 +1,20 @@
 #!/usr/bin/env node
 // Auditoria de um site: Lighthouse, HTML, SEO, segurança, conteúdo, arquivos e links. Grava um resumo curto.
-const fs = require('node:fs');
-const path = require('node:path');
-const { lerConfig, sair } = require('./lib/config');
-const chrome = require('./lib/chrome');
-const lighthouse = require('./lib/lighthouse');
-const html = require('./lib/html');
-const { ler } = require('./lib/dom');
-const seo = require('./lib/seo');
-const seguranca = require('./lib/seguranca');
-const conteudo = require('./lib/conteudo');
-const recursos = require('./lib/recursos');
-const links = require('./lib/links');
-const { descobrir } = require('./lib/descobrir');
-const relatorio = require('./lib/relatorio');
+import fs from 'node:fs';
+import path from 'node:path';
+import { lerConfig, sair } from './terminal/config.js';
+import * as chrome from './terminal/chrome.js';
+import * as lighthouse from './terminal/lighthouse.js';
+import * as html from './lib/html.js';
+import { ler } from './lib/dom.js';
+import * as seo from './lib/seo.js';
+import * as seguranca from './lib/seguranca.js';
+import * as conteudo from './lib/conteudo.js';
+import * as recursos from './lib/recursos.js';
+import * as links from './lib/links.js';
+import { descobrir } from './lib/descobrir.js';
+import * as relatorio from './lib/relatorio.js';
+import { certificado } from './terminal/certificado.js';
 
 async function main() {
   const cfg = lerConfig(process.argv.slice(2));
@@ -50,7 +51,7 @@ async function main() {
       const doc = ler(b.html);
       const pagina = { url: b.url || p.url, headers: b.headers, ms: b.ms, html: b.html };
       [p.html, p.seo, p.seguranca, p.conteudo, p.arquivos] = await Promise.all([
-        html.validar(b.html), seo.conferir(p.url, doc), seguranca.conferir(pagina, doc),
+        html.validar(b.html), seo.conferir(p.url, doc), seguranca.conferir(pagina, doc, { certificado }),
         conteudo.conferir(doc), recursos.conferir(pagina, doc),
       ]);
     }

@@ -1,6 +1,6 @@
 {
   "name": "qa-site",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "description": "Auditoria de qualidade de sites: Lighthouse, HTML, SEO, redes sociais, segurança, conteúdo, arquivos e links, com resumo em português.",
   "scripts": {
     "qa": "node qa.js"
@@ -15,7 +15,7 @@
   ],
   "author": "Mateus Dogan",
   "license": "MIT",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "chrome-launcher": "^1.2.3",
     "html-validate": "^11.26.0",
@@ -27,6 +27,7 @@
   "files": [
     "qa.js",
     "lib/",
+    "terminal/",
     "qa.config.exemplo.json"
   ],
   "engines": {

@@ -174,13 +174,21 @@ A ferramenta hoje roda no terminal. Estes são os passos para ela também virar 
 | # | Passo | O que muda | Tamanho |
 |---|---|---|---|
 | 1 | ~~Verificador de links próprio~~ | Feito na 1.5.0: o linkinator, que só roda no Node, saiu. | — |
-| 2 | Separar o núcleo | As conferências (`seo`, `conteudo`, `recursos`, `links`, `dom`, `relatorio`) passam a receber o HTML e uma função de busca, sem `fs`, `tls` ou `child_process`. O que só existe no terminal (Lighthouse, certificado, gravar arquivos) fica em `qa.js`. | 1 dia |
-| 3 | Módulos padrão | Trocar `require` por `import`/`export` (ESM), que o navegador também entende. O terminal continua funcionando igual. | meio dia |
+| 2 | ~~Separar o núcleo~~ | Feito na 1.6.0: `lib/` só usa o que existe no Node e no navegador; o que é só do terminal (Lighthouse, Chrome, certificado, configuração) está em `terminal/`. | — |
+| 3 | ~~Módulos padrão~~ | Feito na 1.6.0: o projeto usa `import`/`export` (ESM). | — |
 | 4 | Desempenho sem Lighthouse | Medir na própria aba, com a API de desempenho do navegador: LCP, CLS, tempo de travamento (long tasks) e tempo de carga. Dá números reais, mas não a nota de 0 a 100 do Lighthouse. | 1 a 2 dias |
 | 5 | Validação de HTML | O html-validate também roda no navegador: basta empacotá-lo junto. Regras próprias só se quiser tirar a dependência (2 a 4 dias). | meio dia |
 | 6 | Esqueleto da extensão | `manifest.json` (Manifest V3) com permissão para os sites, um service worker que faz as buscas e um painel (popup ou painel lateral) com o botão "Auditar esta página". | 1 dia |
 | 7 | Relatório na tela | Mostrar o resumo em HTML no painel, com opção de baixar o `resumo.md` e o `resultado.json`. Configurações (`detalhado`, `recusamRobos`) numa página de opções. | 1 dia |
 | 8 | Publicar | Ícones, textos e política de privacidade; enviar para a Chrome Web Store (taxa única de 5 dólares). | meio dia |
+
+Como o código está organizado:
+
+```
+lib/        núcleo: HTML, SEO, segurança, conteúdo, arquivos, links, relatório (Node e navegador)
+terminal/   só no terminal: configuração, Chrome, Lighthouse, certificado
+qa.js       junta os dois e grava os arquivos
+```
 
 O que fica só no terminal:
 - **A nota do Lighthouse:** o Lighthouse precisa controlar o Chrome de fora.

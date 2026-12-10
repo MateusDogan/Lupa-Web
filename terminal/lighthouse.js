@@ -1,8 +1,9 @@
 // Roda o Lighthouse num processo separado e devolve notas, métricas e problemas.
-const fs = require('node:fs');
-const { spawn } = require('node:child_process');
+import fs from 'node:fs';
+import { spawn } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 
-const cli = require.resolve('lighthouse/cli/index.js');
+const cli = fileURLToPath(import.meta.resolve('lighthouse/cli/index.js'));
 
 const METRICAS = [
   ['first-contentful-paint', 'FCP', 'primeiro conteúdo na tela'],
@@ -127,4 +128,4 @@ async function rodarVarias(url, modo, base, { execucoes: n, calculo, chrome }, a
   };
 }
 
-module.exports = { rodarVarias };
+export { rodarVarias };

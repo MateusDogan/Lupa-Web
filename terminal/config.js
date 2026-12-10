@@ -1,6 +1,6 @@
 // Lê os argumentos da linha de comando e o qa.config.json. Em caso de erro, encerra com uma mensagem clara.
-const fs = require('node:fs');
-const path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
 
 const AJUDA = `qa-site: auditoria de qualidade de um site
 
@@ -36,7 +36,7 @@ const OPCOES_SEM_VALOR = ['--site'];
 
 function lerConfig(args) {
   if (args.includes('-h') || args.includes('--help')) { console.log(AJUDA); process.exit(0); }
-  if (args.includes('-v') || args.includes('--version')) { console.log(require('../package.json').version); process.exit(0); }
+  if (args.includes('-v') || args.includes('--version')) { console.log(JSON.parse(fs.readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version); process.exit(0); }
 
   const opcoes = {};
   const urls = [];
@@ -90,4 +90,4 @@ function lerConfig(args) {
   };
 }
 
-module.exports = { lerConfig, sair };
+export { lerConfig, sair };
