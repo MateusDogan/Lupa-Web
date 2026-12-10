@@ -27,6 +27,7 @@
   },
   "files": [
     "qa.js",
+    "lib/",
     "qa.config.exemplo.json"
   ],
   "engines": {
