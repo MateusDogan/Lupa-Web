@@ -3,7 +3,7 @@
 // Abre como popup (aba ativa) ou numa aba própria (painel.html?aba=<id>), para relatórios longos.
 import { markdown } from '../lib/relatorio.js';
 import { visao, CATEGORIAS } from '../lib/visao.js';
-import { lerConfiguracoes } from './configuracoes.js';
+import { lerConfiguracoes, salvarConfiguracoes } from './configuracoes.js';
 
 const $ = (id) => document.getElementById(id);
 const idDaUrl = Number(new URLSearchParams(location.search).get('aba')) || null;
@@ -175,12 +175,32 @@ function rodape() {
     }));
 }
 
+// Interruptores "Simular celular" (cabeçalho e tela inicial), ligados à opção da extensão.
+async function sincronizarChaves() {
+  const { simularCelular } = await lerConfiguracoes();
+  for (const c of document.querySelectorAll('input.simular')) c.checked = simularCelular;
+}
+document.addEventListener('change', (e) => {
+  if (e.target.matches?.('input.simular')) salvarConfiguracoes({ simularCelular: e.target.checked });
+});
+
+function telaInicial() {
+  const botao = el('button', { class: 'principal' }, 'Auditar esta página');
+  botao.addEventListener('click', () => $('auditar').click());
+  return el('div', { class: 'inicio' },
+    el('img', { src: 'icones/icone-128.png', width: 56, height: 56, alt: '' }),
+    el('p', {}, 'Desempenho, acessibilidade, melhores práticas, SEO e links desta página.'),
+    el('label', { class: 'chave' }, el('input', { type: 'checkbox', class: 'simular' }), 'Simular celular lento'),
+    botao);
+}
+
 async function mostrar(salvo) {
   atual = salvo || null;
   $('auditar').disabled = salvo?.estado === 'auditando';
   $('conteudo').replaceChildren();
   $('estado').textContent = '';
-  if (!salvo) { $('estado').textContent = 'Nenhuma auditoria desta página ainda.'; return; }
+  document.body.classList.toggle('vazio', !salvo);
+  if (!salvo) { $('conteudo').append(telaInicial()); await sincronizarChaves(); return; }
   if (salvo.estado === 'auditando') {
     $('conteudo').append(el('div', { class: 'carregando' }, el('div', { class: 'roda' }), 'Auditando…'));
     return;
@@ -206,7 +226,8 @@ async function iniciar() {
   const chave = `aba-${aba.id}`;
   await mostrar((await chrome.storage.session.get(chave))[chave]);
   chrome.storage.session.onChanged.addListener((mudou) => { if (mudou[chave]) mostrar(mudou[chave].newValue); });
-  chrome.storage.sync.onChanged.addListener(() => mostrar(atual));
+  chrome.storage.sync.onChanged.addListener((mudou) => (Object.keys(mudou).every((k) => k === 'simularCelular') ? sincronizarChaves() : mostrar(atual)));
+  await sincronizarChaves();
 
   $('auditar').addEventListener('click', () => {
     mostrar({ estado: 'auditando' });

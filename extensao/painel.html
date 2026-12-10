@@ -56,6 +56,22 @@
     footer button:hover:not(:disabled) { background: none; text-decoration: underline; }
     a { color: var(--azul); word-break: break-all; }
 
+    /* interruptor "Simular celular" */
+    .chave { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; color: var(--suave); font-size: 12px; user-select: none; }
+    .chave input { appearance: none; width: 30px; height: 18px; margin: 0; border-radius: 9px; background: var(--vazio); position: relative; cursor: pointer; transition: background .15s; }
+    .chave input::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .15s; }
+    .chave input:checked { background: var(--azul); }
+    .chave input:checked::after { transform: translateX(12px); }
+    .chave input:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+
+    /* tela inicial */
+    .inicio { display: grid; justify-items: center; gap: 14px; padding: 36px 8px 30px; text-align: center; }
+    .inicio h1 { margin: 0; font-size: 16px; font-weight: 600; }
+    .inicio p { margin: 0; color: var(--suave); max-width: 280px; }
+    .inicio .principal { padding: 9px 22px; font-size: 14px; }
+    .inicio .chave { font-size: 13px; }
+    body.vazio #auditar, body.vazio header .chave { display: none; }
+
     /* resumo detalhado (texto do terminal formatado) */
     #detalhado { padding-top: 8px; }
     #detalhado h1 { display: none; }
@@ -71,6 +87,7 @@
   <header>
     <img src="icones/icone-32.png" width="20" height="20" alt="lupa-web">
     <div id="endereco"></div>
+    <label class="chave" title="Recarrega a página com tela de celular, processador 4x mais lento e internet 4G lenta"><input type="checkbox" class="simular"> Celular</label>
     <button id="auditar" class="principal">Auditar</button>
     <button id="opcoes" class="icone" title="Opções" aria-label="Opções">⚙</button>
   </header>
