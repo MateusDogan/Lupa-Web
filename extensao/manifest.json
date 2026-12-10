@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "qa-site",
+  "version": "0.0.0",
+  "description": "Auditoria da página aberta: desempenho, HTML, SEO, segurança, conteúdo, arquivos e links.",
+  "permissions": ["scripting", "storage", "offscreen"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "fundo.js", "type": "module" },
+  "sandbox": { "pages": ["validador.html"] },
+  "action": { "default_popup": "painel.html", "default_title": "qa-site: auditar esta página" },
+  "content_scripts": [
+    { "matches": ["http://*/*", "https://*/*"], "js": ["pagina.js"], "run_at": "document_start" }
+  ]
+}

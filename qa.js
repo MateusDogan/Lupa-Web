@@ -6,11 +6,8 @@ import { lerConfig, sair } from './terminal/config.js';
 import * as chrome from './terminal/chrome.js';
 import * as lighthouse from './terminal/lighthouse.js';
 import * as html from './lib/html.js';
-import { ler } from './lib/dom.js';
-import * as seo from './lib/seo.js';
-import * as seguranca from './lib/seguranca.js';
-import * as conteudo from './lib/conteudo.js';
-import * as recursos from './lib/recursos.js';
+import { baixar } from './lib/rede.js';
+import { conferirPagina } from './lib/auditoria.js';
 import * as links from './lib/links.js';
 import { descobrir } from './lib/descobrir.js';
 import * as relatorio from './lib/relatorio.js';
@@ -36,7 +33,7 @@ async function main() {
   fs.mkdirSync(pasta, { recursive: true });
 
   console.log(`Baixando ${urls.length} página(s)...`);
-  const baixadas = await Promise.all(urls.map((u) => html.baixar(u)));
+  const baixadas = await Promise.all(urls.map((u) => baixar(u)));
   resultado.paginas = urls.map((url, i) => (baixadas[i].erro ? { url, erro: baixadas[i].erro, lighthouse: [] } : { url, lighthouse: [] }));
 
   // Três frentes ao mesmo tempo: links, conferências sem Chrome e Lighthouse.
@@ -47,13 +44,7 @@ async function main() {
   const frenteConferencias = (async () => {
     for (const [i, p] of resultado.paginas.entries()) {
       if (p.erro) continue;
-      const b = baixadas[i];
-      const doc = ler(b.html);
-      const pagina = { url: b.url || p.url, headers: b.headers, ms: b.ms, html: b.html };
-      [p.html, p.seo, p.seguranca, p.conteudo, p.arquivos] = await Promise.all([
-        html.validar(b.html), seo.conferir(p.url, doc), seguranca.conferir(pagina, doc, { certificado }),
-        conteudo.conferir(doc), recursos.conferir(pagina, doc),
-      ]);
+      Object.assign(p, await conferirPagina(p.url, baixadas[i], { validarHtml: html.validar, certificado }));
     }
     console.log('Conferências de HTML, SEO, segurança, conteúdo e arquivos concluídas.');
   })();

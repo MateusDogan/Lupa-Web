@@ -2,6 +2,13 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 1.8.0
+
+- **Extensão do Chrome (em construção)**: pasta `extensao/`, montada com `npm run extensao` em `extensao/pronta/` e instalada pela pasta (Modo do desenvolvedor). Audita a página aberta com o mesmo núcleo do terminal; o desempenho vem da medição na aba.
+- Na extensão, o html-validate roda numa página isolada (sandbox), porque gera código em tempo de execução e o Chrome proíbe isso no resto da extensão.
+- `lib/auditoria.js`: conferências de uma página, usadas pelo terminal e pela extensão.
+- `baixar` foi de `lib/html.js` para `lib/rede.js`; `lib/html.js` só valida.
+
 ## 1.7.1
 
 - A seção fixa "Conferir à mão" (teclado, leitor de tela, celular) saiu dos resumos. No detalhado, os itens que o Lighthouse pede para conferir à mão continuam, com título próprio.
