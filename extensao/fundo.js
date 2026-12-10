@@ -3,9 +3,7 @@
 import { baixar } from '../lib/rede.js';
 import { conferirPagina } from '../lib/auditoria.js';
 import * as links from '../lib/links.js';
-import { markdown } from '../lib/relatorio.js';
-
-const RECUSAM_ROBOS = ['linkedin.com', 'instagram.com'];
+import { lerConfiguracoes } from './configuracoes.js';
 
 // O html-validate não roda aqui (o Chrome proíbe gerar código no service worker):
 // a validação vai para uma página isolada, hospedada num documento invisível.
@@ -59,7 +57,7 @@ async function auditar(tabId, url) {
   }
   const [conferencias, lk, desempenho] = await Promise.all([
     conferirPagina(url, b, { validarHtml }),
-    links.conferir([{ url: b.url || url, html: b.html }], RECUSAM_ROBOS),
+    links.conferir([{ url: b.url || url, html: b.html }], (await lerConfiguracoes()).recusamRobos),
     medirNaAba(tabId),
   ]);
   Object.assign(p, conferencias);
@@ -85,8 +83,7 @@ chrome.runtime.onMessage.addListener((msg, _de, responder) => {
     await chrome.storage.session.set({ [chave(tabId)]: { estado: 'auditando', url, inicio: Date.now() } });
     try {
       const resultado = await comFolego(() => auditar(tabId, url));
-      const texto = markdown(resultado);
-      const salvo = { estado: 'pronto', url, resultado, texto };
+      const salvo = { estado: 'pronto', url, resultado };
       await chrome.storage.session.set({ [chave(tabId)]: salvo });
       responder(salvo);
     } catch (e) {

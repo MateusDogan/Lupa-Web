@@ -7,6 +7,7 @@
   "host_permissions": ["<all_urls>"],
   "background": { "service_worker": "fundo.js", "type": "module" },
   "sandbox": { "pages": ["validador.html"] },
+  "options_ui": { "page": "opcoes.html", "open_in_tab": false },
   "action": { "default_popup": "painel.html", "default_title": "qa-site: auditar esta página" },
   "content_scripts": [
     { "matches": ["http://*/*", "https://*/*"], "js": ["pagina.js"], "run_at": "document_start" }

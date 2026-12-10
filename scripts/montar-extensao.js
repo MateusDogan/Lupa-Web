@@ -13,13 +13,13 @@ fs.rmSync(saida, { recursive: true, force: true });
 fs.mkdirSync(saida, { recursive: true });
 
 // service worker e painel aceitam módulos; o content script não
-await build({ ...comum, format: 'esm', entryPoints: { fundo: 'extensao/fundo.js', painel: 'extensao/painel.js', fora: 'extensao/fora.js', validador: 'extensao/validador.js' } });
+await build({ ...comum, format: 'esm', entryPoints: { fundo: 'extensao/fundo.js', painel: 'extensao/painel.js', fora: 'extensao/fora.js', validador: 'extensao/validador.js', opcoes: 'extensao/opcoes.js' } });
 await build({ ...comum, format: 'iife', entryPoints: { pagina: 'extensao/pagina.js' } });
 
 const { version } = JSON.parse(fs.readFileSync(`${raiz}package.json`, 'utf8'));
 const manifest = JSON.parse(fs.readFileSync(`${fonte}manifest.json`, 'utf8'));
 manifest.version = version;
 fs.writeFileSync(`${saida}manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`);
-for (const f of ['painel.html', 'fora.html', 'validador.html']) fs.copyFileSync(`${fonte}${f}`, `${saida}${f}`);
+for (const f of ['painel.html', 'fora.html', 'validador.html', 'opcoes.html']) fs.copyFileSync(`${fonte}${f}`, `${saida}${f}`);
 
 console.log(`Extensão ${version} montada em ${saida}`);

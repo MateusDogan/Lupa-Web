@@ -2,6 +2,13 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 1.9.0
+
+- Extensão: resumo formatado no painel (títulos, ícones, notas em destaque, links clicáveis).
+- Extensão: botões **Baixar resumo.md**, **Baixar resultado.json** e **Abrir em uma aba**.
+- Extensão: página de opções (⚙) com o resumo detalhado e os sites que recusam robôs; as mudanças valem na hora.
+- README: instalação com `npm.cmd`, para quando o PowerShell bloqueia scripts.
+
 ## 1.8.0
 
 - **Extensão do Chrome (em construção)**: pasta `extensao/`, montada com `npm run extensao` em `extensao/pronta/` e instalada pela pasta (Modo do desenvolvedor). Audita a página aberta com o mesmo núcleo do terminal; o desempenho vem da medição na aba.

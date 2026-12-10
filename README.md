@@ -162,7 +162,7 @@ Quando uma métrica não está verde, ela aparece explicada:
 | CLS | quanto o conteúdo pula de lugar enquanto carrega | até 0,1 |
 | SI | tempo até a tela ficar completa | até 3,4 s |
 
-## Extensão do Chrome (em construção)
+## Extensão do Chrome
 
 Uma versão da auditoria que roda direto no Chrome, na página aberta. Ela usa o mesmo núcleo do terminal, mas sem Lighthouse: o desempenho é medido na própria aba.
 
@@ -170,19 +170,25 @@ Uma versão da auditoria que roda direto no Chrome, na página aberta. Ela usa o
 
 1. Na pasta do qa-site, monte a extensão:
    ```powershell
-   npm run extensao
+   npm.cmd run extensao
    ```
+   (`npm.cmd` funciona mesmo quando o PowerShell bloqueia scripts; com scripts liberados, `npm run extensao` também serve.)
 2. No Chrome, abra `chrome://extensions` e ligue o **Modo do desenvolvedor**, no canto superior direito.
 3. Clique em **Carregar sem compactação** e escolha a pasta `extensao/pronta`.
 
 **Usar:** abra a página, clique no ícone do qa-site e em **Auditar esta página**. Pode fechar o painel no meio: o resultado fica guardado até você fechar a aba.
 
-**Atualizar:** depois de `git pull` ou de mudar o código, rode `npm run extensao` de novo e clique em ↻ na extensão, em `chrome://extensions`. A pasta `extensao/pronta` precisa continuar no lugar.
+No painel:
+- **Baixar resumo.md** e **Baixar resultado.json**: os mesmos arquivos que o terminal grava;
+- **Abrir em uma aba**: o relatório numa aba própria, mais fácil de ler quando é longo;
+- **⚙ (opções)**: resumo detalhado e os sites que recusam robôs, como no `qa.config.json`. Valem na hora, inclusive para o relatório já aberto.
+
+**Atualizar:** depois de `git pull` ou de mudar o código, rode `npm.cmd run extensao` de novo e clique em ↻ na extensão, em `chrome://extensions`. A pasta `extensao/pronta` precisa continuar no lugar.
 
 **Diferenças para o terminal:**
 - desempenho medido na sua máquina e na sua internet, sem as notas de acessibilidade, práticas recomendadas e SEO do Lighthouse;
 - sem o vencimento do certificado;
-- só a página aberta (sem `--site`), com as configurações padrão.
+- só a página aberta (sem `--site`).
 
 **Privacidade:** para medir o carregamento desde o começo, a extensão liga a medição de desempenho em toda página http/https que você abre. Essa medição fica na própria aba e só é lida quando você pede a auditoria. Nada é enviado para fora: a extensão só acessa a página auditada e os endereços citados nela.
 
@@ -197,8 +203,8 @@ A ferramenta hoje roda no terminal. Estes são os passos para ela também virar 
 | 3 | ~~Módulos padrão~~ | Feito na 1.6.0: o projeto usa `import`/`export` (ESM). | — |
 | 4 | ~~Desempenho sem Lighthouse~~ | Feito na 1.7.0: `lib/desempenho.js` mede FCP, LCP, CLS e TBT na própria aba e calcula a nota com as mesmas curvas e pesos do Lighthouse (sem o Speed Index). A medição é a carga real, no seu computador e na sua internet, então costuma sair melhor que o Lighthouse no celular. | — |
 | 5 | ~~Validação de HTML~~ | Feito na 1.6.2 e ajustado na 1.8.0: o html-validate gera código em tempo de execução, o que o Chrome proíbe dentro de extensões; por isso, na extensão ele roda numa página isolada (sandbox). Dá as mesmas regras que no terminal. | — |
-| 6 | ~~Esqueleto da extensão~~ | Feito na 1.8.0: pasta `extensao/`, montada com `npm run extensao`. Painel com o botão "Auditar esta página"; o resumo aparece em texto puro. | — |
-| 7 | Relatório na tela | Mostrar o resumo em HTML no painel, com opção de baixar o `resumo.md` e o `resultado.json`. Configurações (`detalhado`, `recusamRobos`) numa página de opções. | 1 dia |
+| 6 | ~~Esqueleto da extensão~~ | Feito na 1.8.0: pasta `extensao/`, montada com `npm run extensao`, com o painel e o botão "Auditar esta página". | — |
+| 7 | ~~Relatório na tela~~ | Feito na 1.9.0: resumo formatado no painel, downloads do `resumo.md` e do `resultado.json`, "Abrir em uma aba" e página de opções (detalhado e sites que recusam robôs). | — |
 | 8 | Instalar no Chrome | Sem publicar: em `chrome://extensions`, ligar o **Modo do desenvolvedor** e usar **Carregar sem compactação** com a pasta da extensão. A pasta precisa continuar no lugar; depois de mudar o código, clicar em ↻ na extensão. Publicar na Chrome Web Store fica opcional. | minutos |
 
 Como o código está organizado:

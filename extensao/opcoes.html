@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <title>qa-site: opções</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; color: #1f2328; margin: 16px; min-width: 360px; }
+    label { display: block; margin-bottom: 14px; }
+    .dica { color: #59636e; font-size: 12px; }
+    textarea { width: 100%; box-sizing: border-box; font: 13px ui-monospace, Consolas, monospace; margin-top: 4px; }
+    #salvo { color: #1a7f37; min-height: 1.5em; }
+  </style>
+</head>
+<body>
+  <label>
+    <input type="checkbox" id="detalhado"> Resumo detalhado
+    <div class="dica">Mostra também o que está certo, as notas de cada métrica e todos os problemas. Desligado, mostra só o que pede ação.</div>
+  </label>
+  <label>
+    Sites que recusam robôs, um por linha
+    <div class="dica">Links desses sites que respondem 999, 403 ou 429 aparecem como "conferir à mão", e não como quebrados.</div>
+    <textarea id="recusamRobos" rows="4"></textarea>
+  </label>
+  <div id="salvo"></div>
+  <script type="module" src="opcoes.js"></script>
+</body>
+</html>
