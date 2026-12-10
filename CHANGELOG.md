@@ -2,6 +2,11 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 1.6.2
+
+- esbuild como dependência de desenvolvimento, para empacotar o núcleo para o navegador (não é instalado por quem usa o `qa-site`).
+- Núcleo testado num navegador: validação de HTML e conteúdo com os mesmos resultados do terminal.
+
 ## 1.6.1
 
 - A validação de HTML usa a versão para navegador do html-validate, que também roda no Node; os resultados não mudam.

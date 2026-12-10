@@ -1,6 +1,6 @@
 {
   "name": "qa-site",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "description": "Auditoria de qualidade de sites: Lighthouse, HTML, SEO, redes sociais, segurança, conteúdo, arquivos e links, com resumo em português.",
   "scripts": {
     "qa": "node qa.js"
@@ -36,5 +36,8 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/MateusDogan/QA-web.git"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
   }
 }
