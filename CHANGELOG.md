@@ -2,6 +2,10 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 1.4.1 — 10/12/2026
+
+- Corrigido: no resumo compacto, uma métrica fora do verde aparecia duas vezes.
+
 ## 1.4.0 — 10/12/2026
 
 ### Mudou
