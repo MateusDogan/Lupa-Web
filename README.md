@@ -34,6 +34,43 @@ npm install
 
 Para ter o comando `qa-site` em qualquer pasta, rode `npm link` dentro da pasta.
 
+## Passo a passo (primeira vez)
+
+1. Instale o [Node.js](https://nodejs.org) (versão LTS) e o Google Chrome.
+2. Abra o PowerShell (ou o Terminal) e baixe a ferramenta:
+
+   ```powershell
+   git clone https://github.com/MateusDogan/QA-web.git qa-site
+   cd qa-site
+   npm install
+   ```
+
+3. Rode a auditoria do seu site:
+
+   ```powershell
+   node qa.js https://seusite.com
+   ```
+
+   Ela leva de 1 a 3 minutos e mostra o andamento na tela.
+4. Abra o resultado: `relatorios\seusite.com\resumo.md`. Os detalhes de desempenho estão nos arquivos `.report.html`, que abrem no navegador:
+
+   ```powershell
+   start relatorios\seusite.com\p1-mobile.report.html
+   ```
+
+## No dia a dia
+
+Dentro da pasta `qa-site`:
+
+```powershell
+git pull                          # pega a versão mais nova (de vez em quando)
+node qa.js https://seusite.com    # roda a auditoria
+```
+
+Para não digitar o endereço toda vez, crie um `qa.config.json` com as suas páginas e preferências (veja [Configuração](#configuração-opcional)) e rode só `node qa.js`.
+
+Para testar um site antes de publicar, rode a auditoria no endereço local (por exemplo `node qa.js http://localhost:8080/`), com o servidor de desenvolvimento ligado.
+
 ## Uso
 
 ```powershell
