@@ -1,4 +1,4 @@
-<p align="center"><img src="extensao/icones/icone-128.png" width="96" alt="Ícone do lupa-web: lupa azul dentro de um anel em 4 partes"></p>
+<p align="center"><img src="extensao/icones/icone-128.png" width="96" alt="Ícone do lupa-web: lupa azul"></p>
 
 # lupa-web
 

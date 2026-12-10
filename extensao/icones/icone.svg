@@ -1,11 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <!-- fundo transparente; azul que aparece nos temas claro e escuro do Chrome -->
-  <!-- anel em 4 partes: as 4 notas (Desempenho, Acessibilidade, Melhores práticas e SEO) -->
-  <circle cx="64" cy="64" r="57" fill="none" stroke="#4285f4" stroke-width="7" stroke-linecap="round"
-          stroke-dasharray="75.5 14" transform="rotate(-80 64 64)"/>
-  <!-- lupa -->
+  <!-- ícone da extensão: lupa azul, grande e de traço grosso, para não borrar na barra do Chrome (16 px) -->
   <g stroke="#4285f4" stroke-linecap="round" fill="none">
-    <circle cx="58" cy="58" r="19" stroke-width="9"/>
-    <line x1="72" y1="72" x2="85" y2="85" stroke-width="11"/>
+    <circle cx="52" cy="52" r="38" stroke-width="18"/>
+    <line x1="82" y1="82" x2="114" y2="114" stroke-width="22"/>
   </g>
 </svg>
