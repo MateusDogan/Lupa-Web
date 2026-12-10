@@ -176,11 +176,11 @@ A ferramenta hoje roda no terminal. Estes são os passos para ela também virar 
 | 1 | ~~Verificador de links próprio~~ | Feito na 1.5.0: o linkinator, que só roda no Node, saiu. | — |
 | 2 | ~~Separar o núcleo~~ | Feito na 1.6.0: `lib/` só usa o que existe no Node e no navegador; o que é só do terminal (Lighthouse, Chrome, certificado, configuração) está em `terminal/`. | — |
 | 3 | ~~Módulos padrão~~ | Feito na 1.6.0: o projeto usa `import`/`export` (ESM). | — |
-| 4 | Desempenho sem Lighthouse | Medir na própria aba, com a API de desempenho do navegador: LCP, CLS, tempo de travamento (long tasks) e tempo de carga. Dá números reais, mas não a nota de 0 a 100 do Lighthouse. | 1 a 2 dias |
+| 4 | ~~Desempenho sem Lighthouse~~ | Feito na 1.7.0: `lib/desempenho.js` mede FCP, LCP, CLS e TBT na própria aba e calcula a nota com as mesmas curvas e pesos do Lighthouse (sem o Speed Index). A medição é a carga real, no seu computador e na sua internet, então costuma sair melhor que o Lighthouse no celular. | — |
 | 5 | ~~Validação de HTML~~ | Feito na 1.6.2: `lib/html.js` usa a versão para navegador do html-validate. Testado num navegador: empacotado com o esbuild (dependência só de desenvolvimento), dá as mesmas regras que no terminal. | — |
 | 6 | Esqueleto da extensão | `manifest.json` (Manifest V3) com permissão para os sites, um service worker que faz as buscas e um painel (popup ou painel lateral) com o botão "Auditar esta página". | 1 dia |
 | 7 | Relatório na tela | Mostrar o resumo em HTML no painel, com opção de baixar o `resumo.md` e o `resultado.json`. Configurações (`detalhado`, `recusamRobos`) numa página de opções. | 1 dia |
-| 8 | Publicar | Ícones, textos e política de privacidade; enviar para a Chrome Web Store (taxa única de 5 dólares). | meio dia |
+| 8 | Instalar no Chrome | Sem publicar: em `chrome://extensions`, ligar o **Modo do desenvolvedor** e usar **Carregar sem compactação** com a pasta da extensão. A pasta precisa continuar no lugar; depois de mudar o código, clicar em ↻ na extensão. Publicar na Chrome Web Store fica opcional. | minutos |
 
 Como o código está organizado:
 
@@ -191,7 +191,7 @@ qa.js       junta os dois e grava os arquivos
 ```
 
 O que fica só no terminal:
-- **A nota do Lighthouse:** o Lighthouse precisa controlar o Chrome de fora.
+- **A nota oficial do Lighthouse e as outras categorias** (acessibilidade, práticas recomendadas): o Lighthouse precisa controlar o Chrome de fora. A extensão tem só a nota de desempenho medida na aba.
 - **O vencimento do certificado:** o navegador não mostra o certificado para extensões.
 - **Os relatórios HTML completos do Lighthouse e as auditorias de várias execuções.**
 

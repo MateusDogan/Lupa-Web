@@ -2,6 +2,12 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 1.7.0
+
+- Novo `lib/desempenho.js`, para a extensão: mede FCP, LCP, CLS e TBT na própria aba e calcula a nota de desempenho com as curvas e os pesos do Lighthouse 13 (conferido contra a fórmula do próprio Lighthouse, sem diferenças). O Speed Index não é medido e seu peso é redistribuído.
+- O resumo mostra observações de medições que não são do Lighthouse.
+- Roadmap: o passo 8 passa a ser instalar a extensão pela pasta, sem publicar.
+
 ## 1.6.2
 
 - esbuild como dependência de desenvolvimento, para empacotar o núcleo para o navegador (não é instalado por quem usa o `qa-site`).
