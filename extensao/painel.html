@@ -5,75 +5,61 @@
   <title>lupa-web</title>
   <style>
     :root {
-      --texto: #1f2328; --suave: #59636e; --borda: #e3e6ea; --fundo: #f6f8fa; --azul: #1a73e8;
-      --bom: #0cce6b; --bom-texto: #008a3e; --bom-fundo: #e6f8ee;
-      --medio: #ffa400; --medio-texto: #b25e00; --medio-fundo: #fff4e0;
-      --ruim: #ff4e42; --ruim-texto: #c5221f; --ruim-fundo: #fdecea;
-      --vazio: #c4c9cf;
+      --texto: #1f2328; --suave: #6a737d; --linha: #eaecef; --azul: #1a73e8;
+      --bom: #0a9d58; --medio: #e37400; --ruim: #d93025; --vazio: #c4c9cf;
     }
     * { box-sizing: border-box; }
-    body { width: 500px; margin: 0; font: 13px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--texto); background: var(--fundo); }
-    body.aba { width: auto; max-width: 900px; margin: 0 auto; font-size: 14px; }
+    body { width: 440px; margin: 0; font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--texto); background: #fff; }
+    body.aba { width: auto; max-width: 720px; margin: 0 auto; font-size: 14px; }
 
-    header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 8px; padding: 10px 14px; background: #fff; border-bottom: 1px solid var(--borda); }
-    .marca { display: flex; align-items: center; gap: 8px; flex: 1; font-weight: 700; font-size: 15px; }
-    .marca svg { flex: none; }
-    button { font: inherit; padding: 6px 12px; border: 1px solid var(--borda); border-radius: 8px; background: #fff; color: inherit; cursor: pointer; }
-    button:hover:not(:disabled) { background: var(--fundo); }
+    header { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 10px 16px; background: #fff; border-bottom: 1px solid var(--linha); }
+    header img { flex: none; }
+    #endereco { flex: 1; min-width: 0; color: var(--suave); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    button { font: inherit; padding: 6px 12px; border: 1px solid var(--linha); border-radius: 6px; background: #fff; color: inherit; cursor: pointer; }
+    button:hover:not(:disabled) { background: #f6f8fa; }
     button.principal { border-color: var(--azul); background: var(--azul); color: #fff; font-weight: 600; }
     button.principal:hover:not(:disabled) { background: #1765cc; }
     button:disabled { opacity: .55; cursor: default; }
-    button.icone { padding: 6px 9px; }
+    button.icone { padding: 6px 8px; border-color: transparent; color: var(--suave); }
 
-    main { padding: 12px 14px 18px; display: grid; gap: 12px; }
-    #endereco { color: var(--suave); font-size: 12px; word-break: break-all; }
+    main { padding: 0 16px 14px; }
     #estado:empty { display: none; }
-    #estado { color: var(--suave); }
-    .carregando { display: flex; align-items: center; gap: 10px; padding: 18px; background: #fff; border: 1px solid var(--borda); border-radius: 12px; }
-    .roda { width: 18px; height: 18px; border: 3px solid var(--borda); border-top-color: var(--azul); border-radius: 50%; animation: gira .8s linear infinite; }
+    #estado { padding: 14px 0; color: var(--suave); }
+    .carregando { display: flex; align-items: center; gap: 10px; padding: 18px 0; color: var(--suave); }
+    .roda { width: 16px; height: 16px; border: 2px solid var(--linha); border-top-color: var(--azul); border-radius: 50%; animation: gira .8s linear infinite; }
     @keyframes gira { to { transform: rotate(360deg); } }
 
-    .cartao { background: #fff; border: 1px solid var(--borda); border-radius: 12px; padding: 14px; }
-    .notas { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; text-align: center; }
-    .nota { display: grid; justify-items: center; gap: 4px; font-size: 12px; color: var(--suave); }
-    body.aba .nota { font-size: 13px; }
-    .nota strong { color: var(--texto); font-weight: 500; }
-    .aparelho { margin: 10px 0 6px; font-size: 12px; color: var(--suave); text-align: center; }
-    .aparelho:first-child { margin-top: 0; }
-    .avisos { margin: 10px 0 0; padding: 10px 0 0; border-top: 1px solid var(--borda); list-style: none; color: var(--suave); font-size: 12px; }
-    .avisos li + li { margin-top: 4px; }
-    .legenda { display: flex; justify-content: center; gap: 14px; margin-top: 10px; font-size: 11px; color: var(--suave); }
-    .legenda span::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; vertical-align: 0; }
-    .legenda .l-ruim::before { background: var(--ruim); }
-    .legenda .l-medio::before { background: var(--medio); }
-    .legenda .l-bom::before { background: var(--bom); }
+    .notas { display: grid; grid-template-columns: repeat(4, 1fr); padding: 16px 0 6px; text-align: center; }
+    .nota { display: grid; justify-items: center; gap: 2px; font-size: 12px; color: var(--suave); }
+    .aparelho { margin-top: 8px; font-size: 12px; color: var(--suave); text-align: center; }
+    .condicao { margin: 0 0 12px; font-size: 11px; color: var(--suave); text-align: center; }
 
-    #acoes { display: flex; flex-wrap: wrap; gap: 6px; }
-    #acoes[hidden] { display: none; }
-    #acoes button { font-size: 12px; padding: 5px 10px; }
-
-    .categoria h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 14px; }
-    .categoria h2 .valor { margin-left: auto; font-size: 13px; font-weight: 700; padding: 1px 8px; border-radius: 10px; }
-    .bom .valor { color: var(--bom-texto); background: var(--bom-fundo); }
-    .medio .valor { color: var(--medio-texto); background: var(--medio-fundo); }
-    .ruim .valor { color: var(--ruim-texto); background: var(--ruim-fundo); }
-    .bolinha { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--vazio); }
-    .bom .bolinha { background: var(--bom); }
-    .medio .bolinha { background: var(--medio); }
-    .ruim .bolinha { background: var(--ruim); }
-    .categoria ul { list-style: none; margin: 0; padding: 0; }
-    .categoria li { display: flex; gap: 8px; padding: 7px 0; border-top: 1px solid var(--borda); word-break: break-word; }
-    .categoria li:first-child { border-top: 0; padding-top: 0; }
-    .categoria li .ic { flex: none; width: 18px; text-align: center; }
-    .categoria h3 { margin: 12px 0 6px; font-size: 12px; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; }
-    .categoria p { margin: 0 0 6px; color: var(--suave); }
-    .tudo-certo { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--suave); }
-    .chip { padding: 3px 10px; border-radius: 12px; background: var(--bom-fundo); color: var(--bom-texto); font-weight: 600; font-size: 12px; }
+    .grupo { padding: 12px 0; border-top: 1px solid var(--linha); }
+    .grupo h2 { display: flex; align-items: baseline; gap: 8px; margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; }
+    .grupo h2 .valor { font-variant-numeric: tabular-nums; }
+    .bom .valor { color: var(--bom); } .medio .valor { color: var(--medio); } .ruim .valor { color: var(--ruim); }
+    .grupo ul { list-style: none; margin: 0; padding: 0; }
+    .item { position: relative; padding: 5px 0 5px 16px; word-break: break-word; }
+    .item::before { content: ''; position: absolute; left: 2px; top: 11px; width: 7px; height: 7px; border-radius: 50%; }
+    .item.erro::before { background: var(--ruim); }
+    .item.aviso::before { background: var(--medio); }
+    .item.info, .item.info .titulo { color: var(--suave); font-weight: 400; }
+    .item.info::before { background: var(--vazio); }
+    .item .titulo { font-weight: 500; }
+    .item.erro .titulo { font-weight: 600; }
+    .item .detalhe { display: block; color: var(--suave); font-size: 12px; }
+    details { margin-top: 4px; color: var(--suave); }
+    summary { cursor: pointer; font-size: 12px; padding: 4px 0; }
+    .tudo-certo { padding: 14px 0 4px; border-top: 1px solid var(--linha); color: var(--bom); font-weight: 500; }
+    footer { display: flex; gap: 14px; padding: 12px 0 0; border-top: 1px solid var(--linha); font-size: 12px; }
+    footer button { padding: 0; border: 0; background: none; color: var(--azul); }
+    footer button:hover:not(:disabled) { background: none; text-decoration: underline; }
     a { color: var(--azul); word-break: break-all; }
 
     /* resumo detalhado (texto do terminal formatado) */
+    #detalhado { padding-top: 8px; }
     #detalhado h1 { display: none; }
-    #detalhado h2 { font-size: 14px; margin: 16px 0 4px; padding-top: 10px; border-top: 1px solid var(--borda); word-break: break-all; }
+    #detalhado h2 { font-size: 14px; margin: 16px 0 4px; padding-top: 10px; border-top: 1px solid var(--linha); word-break: break-all; }
     #detalhado h2:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
     #detalhado h3 { font-size: 12px; margin: 12px 0 2px; color: var(--suave); text-transform: uppercase; letter-spacing: .04em; }
     #detalhado p { margin: 2px 0; }
@@ -83,15 +69,12 @@
 </head>
 <body>
   <header>
-    <div class="marca">
-      <img src="icones/icone-32.png" width="22" height="22" alt="">
-      lupa-web
-    </div>
-    <button id="auditar" class="principal">Auditar esta página</button>
+    <img src="icones/icone-32.png" width="20" height="20" alt="lupa-web">
+    <div id="endereco"></div>
+    <button id="auditar" class="principal">Auditar</button>
     <button id="opcoes" class="icone" title="Opções" aria-label="Opções">⚙</button>
   </header>
   <main>
-    <div id="endereco"></div>
     <div id="estado"></div>
     <div id="conteudo"></div>
   </main>

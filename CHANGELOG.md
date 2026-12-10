@@ -3,6 +3,12 @@
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
 
+## 2.3.0
+
+- Painel da extensão redesenhado: sem cartões, emojis e legenda; notas menores, endereço no cabeçalho e downloads no rodapé.
+- Mais texto só no que pede ação: erros e avisos têm título e explicação; informações ficam discretas ou recolhidas.
+- Categoria sem problema aparece só na nota; quando nada pede ação, uma linha só.
+
 ## 2.2.0
 
 - Extensão: simula um celular lento como o terminal (tela de celular, processador 4x mais lento e internet 4G lenta), pelo depurador do Chrome. Pode ser desligado nas opções.

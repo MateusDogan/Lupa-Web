@@ -32,88 +32,93 @@ function comLinks(texto) {
 }
 
 const faixa = (n) => (n === null || n === undefined ? 'vazio' : n >= 90 ? 'bom' : n >= 50 ? 'medio' : 'ruim');
-const CORES = { bom: ['#0cce6b', '#008a3e', '#e6f8ee'], medio: ['#ffa400', '#b25e00', '#fff4e0'], ruim: ['#ff4e42', '#c5221f', '#fdecea'], vazio: ['#c4c9cf', '#59636e', '#f1f3f5'] };
+const CORES = { bom: ['#0a9d58', '#0a7a45', '#e8f5ee'], medio: ['#e37400', '#b25e00', '#fdf1e2'], ruim: ['#d93025', '#b3261e', '#fce8e6'], vazio: ['#c4c9cf', '#6a737d', '#f1f3f5'] };
 
 // círculo de nota, como no Lighthouse
 function medidor(nota, titulo, tamanho) {
   const [traco, texto, fundo] = CORES[faixa(nota)];
-  const r = 42;
+  const r = 44;
   const volta = 2 * Math.PI * r;
   const ns = 'http://www.w3.org/2000/svg';
   const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('width', tamanho);
-  svg.setAttribute('height', tamanho);
-  svg.setAttribute('viewBox', '0 0 100 100');
-  svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', `${titulo}: ${nota ?? 'sem nota'}`);
-  const circ = (attrs) => { const c = document.createElementNS(ns, 'circle'); for (const [k, v] of Object.entries({ cx: 50, cy: 50, r, ...attrs })) c.setAttribute(k, v); svg.append(c); };
-  circ({ fill: fundo, stroke: 'none' });
+  for (const [k, v] of Object.entries({ width: tamanho, height: tamanho, viewBox: '0 0 100 100', role: 'img', 'aria-label': `${titulo}: ${nota ?? 'sem nota'}` })) svg.setAttribute(k, v);
+  const circ = (attrs) => { const c = document.createElementNS(ns, 'circle'); for (const [k, v] of Object.entries({ cx: 50, cy: 50, r, fill: 'none', ...attrs })) c.setAttribute(k, v); svg.append(c); };
+  circ({ stroke: fundo, 'stroke-width': 7 });
   if (nota !== null && nota !== undefined) {
-    circ({ fill: 'none', stroke: traco, 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-dasharray': `${(nota / 100) * volta} ${volta}`, transform: 'rotate(-90 50 50)' });
+    circ({ stroke: traco, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-dasharray': `${(nota / 100) * volta} ${volta}`, transform: 'rotate(-90 50 50)' });
   }
   const t = document.createElementNS(ns, 'text');
-  for (const [k, v] of Object.entries({ x: 50, y: 50, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: texto, 'font-size': nota === null || nota === undefined ? 30 : 32, 'font-weight': 600, 'font-family': 'system-ui, sans-serif' })) t.setAttribute(k, v);
+  for (const [k, v] of Object.entries({ x: 50, y: 52, 'text-anchor': 'middle', 'dominant-baseline': 'central', fill: texto, 'font-size': 30, 'font-weight': 600, 'font-family': 'system-ui, sans-serif' })) t.setAttribute(k, v);
   t.textContent = nota ?? '–';
   svg.append(t);
-  return el('div', { class: 'nota' }, svg, el('strong', {}, titulo));
+  return el('div', { class: 'nota' }, svg, titulo);
 }
 
-function cartaoDeNotas(p) {
-  const tamanho = document.body.classList.contains('aba') ? 96 : 76;
-  const c = el('section', { class: 'cartao' });
+// Notas e, em uma linha curta, as condições da medição. Os outros avisos só aparecem se não forem dessas condições.
+function blocoDeNotas(p) {
+  const tamanho = document.body.classList.contains('aba') ? 80 : 60;
+  const frag = document.createDocumentFragment();
   for (const n of p.notas) {
-    if (p.notas.length > 1) c.append(el('div', { class: 'aparelho' }, n.rotulo));
-    c.append(el('div', { class: 'notas' }, CATEGORIAS.map((cat) => medidor(n.notas[cat.id], cat.titulo, tamanho))));
+    if (p.notas.length > 1) frag.append(el('div', { class: 'aparelho' }, n.rotulo));
+    frag.append(el('div', { class: 'notas' }, CATEGORIAS.map((cat) => medidor(n.notas[cat.id], cat.titulo, tamanho))));
   }
-  c.append(el('div', { class: 'legenda' }, el('span', { class: 'l-ruim' }, '0–49'), el('span', { class: 'l-medio' }, '50–89'), el('span', { class: 'l-bom' }, '90–100')));
-  if (p.avisos.length) c.append(el('ul', { class: 'avisos' }, p.avisos.map((a) => el('li', {}, 'ℹ️ ', comLinks(a)))));
-  return c;
+  const condicoes = p.avisos.filter((a) => /^Desempenho \(.*\) medido/.test(a));
+  const outros = p.avisos.filter((a) => !condicoes.includes(a));
+  if (condicoes.length) frag.append(el('p', { class: 'condicao' }, /celular lento/.test(condicoes[0]) ? 'Celular lento simulado, como o Lighthouse' : 'Medido na velocidade desta máquina'));
+  if (outros.length) frag.append(grupo('Avisos', null, outros.map((texto) => ({ nivel: 'info', texto }))));
+  return frag;
 }
 
-function cartaoDeCategoria(titulo, nota, problemas, extra = []) {
-  return el('section', { class: `cartao categoria ${faixa(nota)}` },
-    el('h2', {}, el('span', { class: 'bolinha' }), titulo, nota === null || nota === undefined ? null : el('span', { class: 'valor' }, nota)),
-    el('ul', {}, problemas.map((x) => el('li', {}, el('span', { class: 'ic' }, x.icone), el('span', {}, comLinks(x.texto))))),
-    extra);
+// "Título (explicação): lista" → título em destaque e o resto embaixo, só para o que pede ação
+function item(x) {
+  const m = x.texto.match(/^(.*?)(?: \(([^()]*)\))?(?:: (.+))?$/s);
+  const titulo = m?.[1] || x.texto;
+  const detalhe = [m?.[2], m?.[3]].filter(Boolean).join(': ');
+  if (x.nivel === 'info' || !detalhe) return el('li', { class: `item ${x.nivel}` }, el('span', { class: 'titulo' }, comLinks(titulo)), detalhe ? [' ', comLinks(detalhe)] : null);
+  return el('li', { class: `item ${x.nivel}` }, el('span', { class: 'titulo' }, comLinks(titulo)), el('span', { class: 'detalhe' }, comLinks(detalhe)));
+}
+
+// Uma categoria: o que pede ação aparece; as informações ficam recolhidas.
+function grupo(titulo, nota, problemas) {
+  const peso = { erro: 0, aviso: 1, info: 2 };
+  const acao = problemas.filter((x) => x.nivel !== 'info').sort((a, b) => peso[a.nivel] - peso[b.nivel]);
+  const infos = problemas.filter((x) => x.nivel === 'info');
+  return el('section', { class: `grupo ${faixa(nota)}` },
+    el('h2', {}, titulo, nota === null || nota === undefined ? null : el('span', { class: 'valor' }, nota)),
+    acao.length ? el('ul', {}, acao.map(item)) : null,
+    infos.length ? (acao.length ? el('details', {}, el('summary', {}, `${infos.length} informação(ões)`), el('ul', {}, infos.map(item))) : el('ul', {}, infos.map(item))) : null);
 }
 
 function desenharVisao(v, detalhado, resultado) {
   const frag = document.createDocumentFragment();
+  let algo = false;
   for (const p of v.paginas) {
-    if (p.erro) { frag.append(el('section', { class: 'cartao' }, `❌ ${p.erro}; auditoria pulada`)); continue; }
-    frag.append(cartaoDeNotas(p));
+    if (p.erro) { frag.append(grupo('Erro', null, [{ nivel: 'erro', texto: `A página não abriu: ${p.erro}` }])); continue; }
+    frag.append(blocoDeNotas(p));
     if (detalhado) continue;
-    for (const c of p.categorias) frag.append(cartaoDeCategoria(c.titulo, c.nota, c.problemas));
-    if (p.semProblemas.length) {
-      frag.append(el('div', { class: 'tudo-certo' }, '✅ Sem problemas:', p.semProblemas.map((t) => el('span', { class: 'chip' }, t))));
-    }
+    for (const c of p.categorias) { frag.append(grupo(c.titulo, c.nota, c.problemas)); algo ||= c.problemas.some((x) => x.nivel !== 'info'); }
   }
   if (detalhado) {
-    const d = el('section', { class: 'cartao', id: 'detalhado' });
+    const d = el('section', { id: 'detalhado' });
     d.innerHTML = paraHtml(markdown(resultado, { detalhado: true }));
     frag.append(d);
     return frag;
   }
 
-  if (v.site.categorias.length || v.site.hospedagem.length) {
-    const problemas = v.site.categorias.flatMap((c) => c.problemas.map((x) => ({ ...x, texto: `${c.titulo}: ${x.texto}` })));
-    const extra = v.site.hospedagem.length
-      ? [el('h3', {}, 'Limitações da hospedagem'), el('p', {}, 'O site não consegue corrigir:'), el('ul', {}, v.site.hospedagem.map((t) => el('li', {}, el('span', { class: 'ic' }, 'ℹ️'), el('span', {}, t))))]
-      : [];
-    frag.append(cartaoDeCategoria('Todo o site', null, problemas, extra));
-  }
+  const doSite = v.site.categorias.flatMap((c) => c.problemas.map((x) => ({ ...x, texto: `${x.texto} (${c.titulo})` })));
+  const hospedagem = v.site.hospedagem.map((t) => ({ nivel: 'info', texto: `${t} (limitação da hospedagem)` }));
+  if (doSite.length || hospedagem.length) { frag.append(grupo('Todo o site', null, [...doSite, ...hospedagem])); algo ||= doSite.some((x) => x.nivel !== 'info'); }
 
   const l = v.links;
-  if (l?.erro) frag.append(cartaoDeCategoria('Links', null, [{ icone: 'ℹ️', texto: `Não foi possível conferir: ${l.erro}` }]));
-  else if (l) {
-    const problemas = [
-      ...l.quebrados.slice(0, 20).map((x) => ({ icone: '❌', texto: `${x.status || '?'} ${x.url}` })),
-      ...l.recusados.map((x) => ({ icone: 'ℹ️', texto: `Recusou o robô (${x.status}), conferir à mão: ${x.url}` })),
-    ];
-    const titulo = l.quebrados.length ? `Links: ${l.quebrados.length} de ${l.total} com falha` : `Links: ${l.total} conferidos, nenhum quebrado`;
-    if (problemas.length) frag.append(cartaoDeCategoria(titulo, null, problemas));
-    else frag.append(el('div', { class: 'tudo-certo' }, '✅ Links:', el('span', { class: 'chip' }, `${l.total} conferidos, nenhum com falha`)));
+  if (l?.erro) frag.append(grupo('Links', null, [{ nivel: 'info', texto: `Não foi possível conferir: ${l.erro}` }]));
+  else if (l && (l.quebrados.length || l.recusados.length)) {
+    frag.append(grupo(`Links · ${l.total}`, null, [
+      ...l.quebrados.slice(0, 20).map((x) => ({ nivel: 'erro', texto: `Link quebrado (${x.status || 'sem resposta'}): ${x.url}` })),
+      ...l.recusados.map((x) => ({ nivel: 'info', texto: `Recusou o robô, conferir à mão: ${x.url}` })),
+    ]));
+    algo ||= l.quebrados.length > 0;
   }
+  if (!algo) frag.append(el('div', { class: 'tudo-certo' }, `Nada para corrigir${l && !l.erro ? ` · ${l.total} links ok` : ''}`));
   return frag;
 }
 
@@ -156,14 +161,14 @@ const nomeBase = (url) => new URL(url).host.replace(/[^\w.-]/g, '_');
 let atual = null;
 let aba = null;
 
-function acoes() {
+function rodape() {
   const botao = (texto, fn) => { const b = el('button', {}, texto); b.addEventListener('click', fn); return b; };
-  return el('div', { id: 'acoes' },
-    botao('Baixar resumo.md', async () => {
+  return el('footer', {},
+    botao('Baixar resumo', async () => {
       const { detalhado } = await lerConfiguracoes();
       baixar(`${nomeBase(atual.url)}-resumo.md`, markdown(atual.resultado, { detalhado }), 'text/markdown');
     }),
-    botao('Baixar resultado.json', () => baixar(`${nomeBase(atual.url)}-resultado.json`, JSON.stringify(atual.resultado, null, 2), 'application/json')),
+    botao('Baixar JSON', () => baixar(`${nomeBase(atual.url)}-resultado.json`, JSON.stringify(atual.resultado, null, 2), 'application/json')),
     idDaUrl ? null : botao('Abrir em uma aba', () => {
       chrome.tabs.create({ url: chrome.runtime.getURL(`painel.html?aba=${aba.id}`) });
       window.close();
@@ -175,18 +180,14 @@ async function mostrar(salvo) {
   $('auditar').disabled = salvo?.estado === 'auditando';
   $('conteudo').replaceChildren();
   $('estado').textContent = '';
-  if (!salvo) { $('estado').textContent = 'Clique em "Auditar esta página". Leva alguns segundos.'; return; }
+  if (!salvo) { $('estado').textContent = 'Nenhuma auditoria desta página ainda.'; return; }
   if (salvo.estado === 'auditando') {
-    $('conteudo').append(el('div', { class: 'carregando' }, el('div', { class: 'roda' }), 'Auditando... pode fechar o painel: o resultado fica guardado.'));
+    $('conteudo').append(el('div', { class: 'carregando' }, el('div', { class: 'roda' }), 'Auditando…'));
     return;
   }
   if (salvo.estado === 'erro') { $('estado').textContent = `Erro: ${salvo.erro}`; return; }
   const { detalhado } = await lerConfiguracoes();
-  if (detalhado) $('estado').textContent = 'Resumo detalhado (mude em ⚙).';
-  const c = $('conteudo');
-  c.style.display = 'grid';
-  c.style.gap = '12px';
-  c.append(acoes(), desenharVisao(visao(salvo.resultado), detalhado, salvo.resultado));
+  $('conteudo').append(desenharVisao(visao(salvo.resultado), detalhado, salvo.resultado), rodape());
 }
 
 async function iniciar() {
@@ -194,7 +195,8 @@ async function iniciar() {
   else [aba] = await chrome.tabs.query({ active: true, currentWindow: true });
 
   $('opcoes').addEventListener('click', () => chrome.runtime.openOptionsPage());
-  $('endereco').textContent = aba?.url || '';
+  $('endereco').textContent = (aba?.url || '').replace(/^https?:\/\/(www\.)?/, '');
+  $('endereco').title = aba?.url || '';
   if (!aba || !/^https?:\/\//.test(aba.url || '')) {
     $('auditar').disabled = true;
     $('estado').textContent = idDaUrl && !aba ? 'A aba auditada foi fechada.' : 'Só dá para auditar páginas http:// ou https://.';
