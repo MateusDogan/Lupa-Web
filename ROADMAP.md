@@ -6,19 +6,19 @@ Ordem de execução. Os números são os da lista original de ideias.
 
 - [x] **27** Separar o `qa.js` em módulos (config, lighthouse, html, links, relatório)
 - [x] **1** Rodar o Lighthouse várias vezes e combinar as notas (`execucoes` e `calculo` no qa.config.json)
-- [ ] **3** Rodar as etapas em paralelo
-- [ ] **4** Métricas principais com números e cores (LCP, CLS, TBT, FCP)
-- [ ] **7** Avisos de acessibilidade que não tiram ponto
-- [ ] **8** SEO e redes sociais: title/description, Open Graph, favicon, robots.txt, sitemap.xml, canonical, schema.org
-- [ ] **9** Segurança: HTTPS, vencimento do certificado, cabeçalhos (CSP, HSTS...)
-- [ ] **10** Conteúdo: imagens sem `alt`, ordem dos títulos, mais de um h1, `target="_blank"` sem `noopener`
-- [ ] **11** Compressão (gzip/brotli) e tempo de resposta dos arquivos
-- [ ] **12** Plano B sem Chrome: estimativa usando os itens 8 a 11
-- [ ] **14** Conferir links dentro do CSS (`url(...)`)
-- [ ] **15** Auditar o site inteiro (sitemap ou links internos)
-- [ ] **19** Saída em JSON
-- [ ] **2** Chrome for Testing numa versão fixa
-- [ ] **26** CHANGELOG e versões numeradas
+- [x] **3** Rodar as etapas em paralelo
+- [x] **4** Métricas principais com números e cores (LCP, CLS, TBT, FCP)
+- [x] **7** Avisos de acessibilidade que não tiram ponto
+- [x] **8** SEO e redes sociais: title/description, Open Graph, favicon, robots.txt, sitemap.xml, canonical, schema.org
+- [x] **9** Segurança: HTTPS, vencimento do certificado, cabeçalhos (CSP, HSTS...)
+- [x] **10** Conteúdo: imagens sem `alt`, ordem dos títulos, mais de um h1, `target="_blank"` sem `noopener`
+- [x] **11** Compressão (gzip/brotli) e tempo de resposta dos arquivos
+- [x] **12** Plano B sem Chrome: estimativa usando os itens 8 a 11
+- [x] **14** Conferir os endereços dentro do CSS (`url(...)` e `@import`)
+- [x] **15** Auditar o site inteiro (sitemap ou links internos)
+- [x] **19** Saída em JSON
+- [x] **2** Chrome for Testing numa versão fixa (`"chrome": "fixo"` e `--instalar-chrome`)
+- [x] **26** CHANGELOG e versões numeradas
 - [ ] **28** Publicar no npm (quando o repositório ficar público)
 
 ## Fora do escopo, por enquanto

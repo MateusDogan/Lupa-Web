@@ -1,7 +1,7 @@
 {
   "name": "qa-site",
-  "version": "1.0.0",
-  "description": "Auditoria de qualidade de sites: Lighthouse (celular e desktop), validação de HTML e conferência de links, com resumo em português.",
+  "version": "1.2.0",
+  "description": "Auditoria de qualidade de sites: Lighthouse, HTML, SEO, redes sociais, segurança, conteúdo, arquivos e links, com resumo em português.",
   "scripts": {
     "qa": "node qa.js"
   },
@@ -17,6 +17,7 @@
   "license": "MIT",
   "type": "commonjs",
   "dependencies": {
+    "@puppeteer/browsers": "^3.3.2",
     "chrome-launcher": "^1.2.3",
     "html-validate": "^11.26.0",
     "lighthouse": "^13.7.0",

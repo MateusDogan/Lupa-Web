@@ -1,0 +1,36 @@
+# Changelog
+
+Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
+
+## 1.2.0 — 10/12/2026
+
+### Novo
+- Conferências sem Chrome, em cada página:
+  - **SEO e redes sociais**: título, descrição, idioma, viewport, canonical, Open Graph (e se a imagem abre), twitter:card, favicon, robots.txt, sitemap.xml e schema.org (JSON-LD).
+  - **Segurança**: HTTPS, vencimento do certificado, cabeçalhos de segurança e conteúdo misto.
+  - **Conteúdo**: imagens sem `alt` ou sem `width`/`height`, h1, ordem dos títulos, títulos vazios e `target="_blank"` sem `noopener`.
+  - **Arquivos**: tempo de resposta, arquivos que não abrem, compressão, cache, peso, arquivos que seguram a primeira exibição e endereços dentro do CSS (`url(...)`, `@import`).
+- **Métricas principais** do Lighthouse com cor (FCP, LCP, TBT, CLS, SI).
+- **Itens de acessibilidade para conferir à mão**, traduzidos, na seção "Conferir à mão".
+- **Estimativa de desempenho sem Chrome**: quando o Lighthouse não roda, o resumo traz uma nota aproximada calculada a partir dos arquivos.
+- **Site inteiro**: `--site` (ou `"descobrir": true`) encontra as páginas pelo sitemap ou seguindo os links internos, até `limitePaginas`.
+- **`resultado.json`** ao lado do `resumo.md`, com tudo o que foi medido.
+- **Chrome em versão fixa**: `"chrome": "fixo"` usa o Chrome for Testing baixado com `qa-site --instalar-chrome`.
+
+### Mudou
+- Links, conferências e Lighthouse rodam ao mesmo tempo. O Lighthouse continua rodando uma execução por vez, para não atrapalhar a medição.
+- `CHROME_PATH` apontando para um arquivo inexistente agora gera aviso claro.
+
+## 1.1.0 — 10/12/2026
+
+### Novo
+- O Lighthouse roda várias vezes e combina as notas: `"execucoes"` (1 a 10, padrão 3) e `"calculo"` (`"mediana"` ou `"media"`).
+- O resumo mostra as notas de cada execução quando elas variam.
+
+### Mudou
+- Código separado em módulos na pasta `lib/`.
+
+## 1.0.0 — 10/12/2026
+
+- Primeira versão pública: Lighthouse (celular e desktop), validação de HTML e conferência de links, com resumo em português.
+- Configuração opcional em `qa.config.json`, `--help`, `--version`, `--config`, `--saida` e mensagens de erro claras.
