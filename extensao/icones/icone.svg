@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <!-- quadrado arredondado escuro, para aparecer bem nos temas claro e escuro do Chrome -->
-  <rect x="4" y="4" width="120" height="120" rx="28" fill="#1f2328"/>
+  <!-- fundo transparente; cores que aparecem nos temas claro e escuro do Chrome -->
   <!-- trilha e arco da nota, como os círculos do Lighthouse -->
-  <circle cx="64" cy="64" r="38" fill="none" stroke="#3a4048" stroke-width="14"/>
-  <circle cx="64" cy="64" r="38" fill="none" stroke="#0cce6b" stroke-width="14" stroke-linecap="round"
-          stroke-dasharray="179 239" transform="rotate(-90 64 64)"/>
-  <circle cx="64" cy="64" r="38" fill="none" stroke="#ffa400" stroke-width="14" stroke-linecap="round"
-          stroke-dasharray="22 239" stroke-dashoffset="-195" transform="rotate(-90 64 64)"/>
-  <!-- visto no centro -->
-  <path d="M47 65 l11 11 l23 -25" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="64" cy="64" r="56" fill="none" stroke="#7d8590" stroke-opacity=".35" stroke-width="9"/>
+  <circle cx="64" cy="64" r="56" fill="none" stroke="#0cce6b" stroke-width="9" stroke-linecap="round"
+          stroke-dasharray="262 352" transform="rotate(-90 64 64)"/>
+  <circle cx="64" cy="64" r="56" fill="none" stroke="#ffa400" stroke-width="9" stroke-linecap="round"
+          stroke-dasharray="34 352" stroke-dashoffset="-282" transform="rotate(-90 64 64)"/>
+  <!-- lupa no centro -->
+  <circle cx="58" cy="58" r="19" fill="none" stroke="#4c8bf5" stroke-width="9"/>
+  <line x1="72" y1="72" x2="86" y2="86" stroke="#4c8bf5" stroke-width="11" stroke-linecap="round"/>
 </svg>

@@ -2,6 +2,10 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 2.0.2
+
+- Ícone redesenhado: fundo transparente, lupa no centro e círculo de nota maior e mais fino.
+
 ## 2.0.1
 
 - Ícone próprio da extensão (barra do Chrome, `chrome://extensions` e topo do painel), desenhado em `extensao/icones/icone.svg`. Para gerar os PNGs de novo depois de mudar o desenho: `npm.cmd run icones`.
