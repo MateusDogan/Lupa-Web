@@ -138,11 +138,6 @@ Desempenho 100 | Acessibilidade 100 | Práticas recomendadas 100 | SEO 100
 
 ## Links
 73 conferidos, 0 com falha
-
-## Conferir à mão
-- teclado (Tab, Enter, Esc)
-- leitor de tela
-- aparência no celular de verdade
 ```
 
 ✅ ok · ⚠️ vale corrigir · ❌ problema · ℹ️ informação

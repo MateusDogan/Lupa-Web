@@ -2,6 +2,10 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 1.7.1
+
+- A seção fixa "Conferir à mão" (teclado, leitor de tela, celular) saiu dos resumos. No detalhado, os itens que o Lighthouse pede para conferir à mão continuam, com título próprio.
+
 ## 1.7.0
 
 - Novo `lib/desempenho.js`, para a extensão: mede FCP, LCP, CLS e TBT na própria aba e calcula a nota de desempenho com as curvas e os pesos do Lighthouse 13 (conferido contra a fórmula do próprio Lighthouse, sem diferenças). O Speed Index não é medido e seu peso é redistribuído.
