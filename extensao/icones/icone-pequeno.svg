@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- versão para 16 e 32 px (barra do Chrome): só a lupa, grande e grossa, para não borrar -->
+  <g stroke="#4285f4" stroke-linecap="round" fill="none">
+    <circle cx="52" cy="52" r="38" stroke-width="18"/>
+    <line x1="82" y1="82" x2="114" y2="114" stroke-width="22"/>
+  </g>
+</svg>

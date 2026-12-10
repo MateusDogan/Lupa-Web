@@ -1,3 +1,5 @@
+<p align="center"><img src="extensao/icones/icone-128.png" width="96" alt="Ícone do qa-site: lupa azul dentro de um anel em 4 partes"></p>
+
 # qa-site
 
 Auditoria de qualidade de um site, com um resumo curto em português. Para cada página:
@@ -162,6 +164,8 @@ Quando uma métrica não está verde, ela aparece explicada:
 | SI | tempo até a tela ficar completa | até 3,4 s |
 
 ## Extensão do Chrome
+
+<img src="extensao/icones/icone-48.png" width="48" align="right" alt="Ícone da extensão">
 
 Uma versão da auditoria que roda direto no Chrome, na página aberta. Ela usa o mesmo núcleo do terminal, mas sem Lighthouse: o desempenho é medido na própria aba.
 

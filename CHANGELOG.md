@@ -2,6 +2,11 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 2.0.4
+
+- Ícone mais visível na barra do Chrome: em 16 e 32 px, só a lupa, grande e com traço grosso (`extensao/icones/icone-pequeno.svg`); o desenho com o anel continua em 48 e 128 px.
+- README com o ícone.
+
 ## 2.0.3
 
 - Ícone novo: lupa azul dentro de um anel azul em 4 partes (as 4 notas), com fundo transparente.
