@@ -66,21 +66,10 @@ Copy-Item qa.config.exemplo.json qa.config.json
 | `calculo` | como combinar as notas: `mediana` ou `media` | `mediana` |
 | `descobrir` | o mesmo que `--site` | `false` |
 | `limitePaginas` | máximo de páginas com `--site` | `20` |
-| `chrome` | `sistema` (o Chrome instalado) ou `fixo` (veja abaixo) | `sistema` |
 | `recusamRobos` | domínios cujos 403/429/999 não contam como link quebrado | `linkedin.com`, `instagram.com` |
 | `saida` | pasta dos relatórios | `relatorios` |
 
 Páginas passadas no comando têm prioridade sobre as do arquivo.
-
-### Chrome em versão fixa
-
-As notas do Lighthouse mudam um pouco quando o Chrome se atualiza. Para comparar auditorias ao longo do tempo, use sempre a mesma versão:
-
-```powershell
-node qa.js --instalar-chrome
-```
-
-Isso baixa o Chrome for Testing (cerca de 150 MB) para `~/.qa-site/chrome`. Depois, ponha `"chrome": "fixo"` no `qa.config.json`. A versão fica em `lib/chrome.js`.
 
 ## Exemplo de resumo
 
@@ -134,7 +123,6 @@ sem erros
 ## Quando algo dá errado
 
 - **"Chrome não encontrado"**: instale o Chrome ou defina `CHROME_PATH`.
-- **"Chrome ... não instalado"**: com `"chrome": "fixo"`, rode `node qa.js --instalar-chrome`.
 - **"site fora do ar ou inacessível"**: confira o endereço. Para um site local, veja se o servidor está rodando.
 - **"Lighthouse não gerou relatório"**: o motivo aparece na mesma linha.
 - **Notas que mudam a cada auditoria**: as notas do Lighthouse variam entre execuções, por isso ele roda 3 vezes e usa a mediana. Quando as notas variam, o resumo mostra cada uma entre parênteses, como `Desempenho 99 (69, 99, 100)`.
@@ -143,6 +131,7 @@ sem erros
 
 - A leitura do HTML nas conferências sem Chrome é simples. Conteúdo criado por JavaScript não é visto, e por isso títulos vazios preenchidos depois aparecem só como informação.
 - Os itens do site, como robots.txt, sitemap e certificado, se repetem em cada página.
+- Usa o Chrome instalado no computador. Quando ele se atualiza, as notas podem mudar um pouco; o resumo mostra a versão usada.
 
 ## Licença
 

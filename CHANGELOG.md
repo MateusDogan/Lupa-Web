@@ -2,6 +2,11 @@
 
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
+## 1.3.0 — 10/12/2026
+
+### Removido
+- Modo de Chrome em versão fixa (`"chrome": "fixo"` e `--instalar-chrome`) e a dependência `@puppeteer/browsers`. A ferramenta usa o Chrome instalado ou o indicado em `CHROME_PATH`.
+
 ## 1.2.0 — 10/12/2026
 
 ### Novo

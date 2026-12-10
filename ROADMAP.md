@@ -17,7 +17,6 @@ Ordem de execução. Os números são os da lista original de ideias.
 - [x] **14** Conferir os endereços dentro do CSS (`url(...)` e `@import`)
 - [x] **15** Auditar o site inteiro (sitemap ou links internos)
 - [x] **19** Saída em JSON
-- [x] **2** Chrome for Testing numa versão fixa (`"chrome": "fixo"` e `--instalar-chrome`)
 - [x] **26** CHANGELOG e versões numeradas
 - [ ] **28** Publicar no npm (quando o repositório ficar público)
 
@@ -28,4 +27,5 @@ Ordem de execução. Os números são os da lista original de ideias.
 - 16, 17, 18, 20: "faça primeiro", comparação com a anterior, relatório HTML próprio, relatório em inglês
 - 21, 22, 23: limite de nota, GitHub Action, auditoria agendada
 - 24, 25: testes automáticos e CI
+- 2: Chrome em versão fixa (feito na 1.2.0 e retirado na 1.3.0)
 - 29, 30, 31: tarefas do site IGA, fora da ferramenta

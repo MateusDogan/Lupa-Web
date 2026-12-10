@@ -8,7 +8,6 @@
   "calculo": "mediana",
   "descobrir": false,
   "limitePaginas": 20,
-  "chrome": "sistema",
   "recusamRobos": ["linkedin.com", "instagram.com"],
   "saida": "relatorios"
 }

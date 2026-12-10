@@ -17,13 +17,10 @@ const relatorio = require('./lib/relatorio');
 
 async function main() {
   const cfg = lerConfig(process.argv.slice(2));
-  if (cfg.instalarChrome) return chrome.instalar();
-
-  const ch = chrome.encontrar(cfg.chrome);
-  if (ch.erro && cfg.chrome === 'fixo') sair(ch.erro);
+  const ch = chrome.encontrar();
   if (ch.erro) console.warn(`Aviso: ${ch.erro}. O Lighthouse será pulado.`);
 
-  const resultado = { data: new Date().toISOString(), chrome: { modo: cfg.chrome, versao: ch.versao || null, erro: ch.erro || null }, paginas: [], links: null };
+  const resultado = { data: new Date().toISOString(), chrome: { versao: null, erro: ch.erro || null }, paginas: [], links: null };
 
   let urls = cfg.paginas;
   if (cfg.descobrir) {
