@@ -64,7 +64,7 @@ function blocoDeNotas(p) {
   }
   const condicoes = p.avisos.filter((a) => /^Desempenho \(.*\) medido/.test(a));
   const outros = p.avisos.filter((a) => !condicoes.includes(a));
-  if (condicoes.length) frag.append(el('p', { class: 'condicao' }, /celular lento/.test(condicoes[0]) ? 'Celular lento simulado, como o Lighthouse' : 'Medido na velocidade desta máquina'));
+  if (condicoes.length) frag.append(el('p', { class: 'condicao' }, /celular lento/.test(condicoes[0]) ? 'Mobile simulado, como o Lighthouse' : 'Medido na velocidade desta máquina'));
   if (outros.length) frag.append(grupo('Avisos', null, outros.map((texto) => ({ nivel: 'info', texto }))));
   return frag;
 }
@@ -190,7 +190,7 @@ function telaInicial() {
   return el('div', { class: 'inicio' },
     el('img', { src: 'icones/icone-128.png', width: 56, height: 56, alt: '' }),
     el('p', {}, 'Desempenho, acessibilidade, melhores práticas, SEO e links desta página.'),
-    el('label', { class: 'chave' }, el('input', { type: 'checkbox', class: 'simular' }), 'Simular celular lento'),
+    el('label', { class: 'chave' }, el('input', { type: 'checkbox', class: 'simular' }), 'Simular mobile'),
     botao);
 }
 

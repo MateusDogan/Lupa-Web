@@ -5,7 +5,7 @@ Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
 ## 2.4.0
 
-- Extensão: interruptor "Simular celular lento" na tela inicial e no cabeçalho, sem precisar abrir as opções.
+- Extensão: interruptor "Simular mobile" na tela inicial e no cabeçalho, sem precisar abrir as opções.
 - Tela inicial redesenhada: ícone, uma linha sobre o que é conferido e o botão de auditar.
 
 ## 2.3.0
