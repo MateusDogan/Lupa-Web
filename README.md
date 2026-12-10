@@ -171,17 +171,19 @@ Uma versão da auditoria que roda direto no Chrome, na página aberta, com o mes
 2. No Chrome, abra `chrome://extensions` e ligue o **Modo do desenvolvedor**, no canto superior direito.
 3. Clique em **Carregar sem compactação** e escolha a pasta `extensao/pronta`.
 
-**Usar:** abra a página, clique no ícone do lupa-web e em **Auditar esta página**. Pode fechar o painel no meio: o resultado fica guardado até você fechar a aba.
+**Usar:** abra a página, clique no ícone do lupa-web, escolha se quer **Simular mobile** e clique em **Auditar esta página**. Pode fechar o painel no meio: o resultado fica guardado até você fechar a aba.
 
-No painel:
-- **Baixar resumo.md** e **Baixar resultado.json**: os mesmos arquivos que o terminal grava;
+O painel mostra as quatro notas e, embaixo, só o que pede ação: erros (ponto vermelho) e avisos (ponto laranja), cada um com uma explicação curta. Informações ficam em cinza ou recolhidas. Se nada pedir ação, aparece só "Nada para corrigir".
+
+- **Mobile** (interruptor no cabeçalho): liga ou desliga a simulação de mobile para a próxima auditoria;
+- **Baixar resumo** e **Baixar JSON**, no rodapé: os mesmos `resumo.md` e `resultado.json` que o terminal grava;
 - **Abrir em uma aba**: o relatório numa aba própria, mais fácil de ler quando é longo;
-- **⚙ (opções)**: resumo detalhado e os sites que recusam robôs, como no `qa.config.json`. Valem na hora, inclusive para o relatório já aberto.
+- **⚙ (opções)**: simular mobile, resumo detalhado e os sites que recusam robôs, como no `qa.config.json`. Valem na hora, inclusive para o relatório já aberto.
 
 **Atualizar:** depois de `git pull` ou de mudar o código, rode `npm.cmd run extensao` de novo e clique em ↻ na extensão, em `chrome://extensions`. A pasta `extensao/pronta` precisa continuar no lugar.
 
 **As notas na extensão:**
-- **Desempenho**: medido na própria aba (FCP, LCP, TBT, CLS), com as curvas e os pesos do Lighthouse. Por padrão, a extensão recarrega a aba simulando um celular lento, com os mesmos números do terminal. Enquanto mede, o Chrome mostra a faixa "lupa-web começou a depurar este navegador", que some sozinha. Para medir na velocidade da sua máquina, desligue **Simular um celular lento** nas opções;
+- **Desempenho**: medido na própria aba (FCP, LCP, TBT, CLS), com as curvas e os pesos do Lighthouse. Com **Simular mobile** ligado (o padrão), a extensão recarrega a aba com tela de celular, processador 4x mais lento e internet 4G lenta, os mesmos números do terminal. Enquanto mede, o Chrome mostra a faixa "lupa-web começou a depurar este navegador"; ela é obrigatória e some sozinha. Desligado, mede na velocidade da sua máquina;
 - **Acessibilidade**: pelo axe-core, o mesmo motor que o Lighthouse usa, com os mesmos pesos;
 - **Melhores práticas** e **SEO**: pelas conferências próprias, com os pesos do Lighthouse para o que dá para conferir sem ele (HTTPS, redirecionamento, doctype, codificação e arquivos que abrem; indexação, título, descrição, texto dos links, links rastreáveis, robots.txt, `alt` e canonical).
 
