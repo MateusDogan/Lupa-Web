@@ -3,6 +3,11 @@
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
 
+## 2.2.0
+
+- Extensão: simula um celular lento como o terminal (tela de celular, processador 4x mais lento e internet 4G lenta), pelo depurador do Chrome. Pode ser desligado nas opções.
+- As condições de cada aparelho ficam em `lib/aparelhos.js`, usadas pelo terminal e pela extensão.
+
 ## 2.1.1
 
 - Extensão: se a página já estava aberta antes da extensão, ela recarrega a aba e mede desde o começo, em vez de pedir para recarregar.

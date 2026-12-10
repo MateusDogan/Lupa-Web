@@ -12,26 +12,10 @@ import puppeteer from 'puppeteer-core';
 import * as esbuild from 'esbuild';
 import { REGRAS, resumirAxe, rodarAxe } from '../lib/acessibilidade.js';
 import { combinar } from '../lib/util.js';
+import { APARELHOS } from '../lib/aparelhos.js';
 
 const require = createRequire(import.meta.url);
 
-const kbps = (k) => (k * 1024) / 8; // em bytes por segundo, como o Chrome pede
-const APARELHOS = {
-  mobile: {
-    tela: { width: 412, height: 823, deviceScaleFactor: 1.75, isMobile: true, hasTouch: true },
-    agente: 'Mozilla/5.0 (Linux; Android 11; moto g power (2022)) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/136.0.0.0 Mobile Safari/537.36',
-    rede: { offline: false, latency: 150 * 3.75, downloadThroughput: kbps(1638.4 * 0.9), uploadThroughput: kbps(750 * 0.9) },
-    processador: 4,
-    observacao: 'medido simulando um celular lento, como o Lighthouse (processador 4x mais lento e internet 4G lenta)',
-  },
-  desktop: {
-    tela: { width: 1350, height: 940, deviceScaleFactor: 1, isMobile: false, hasTouch: false },
-    agente: null,
-    rede: { offline: false, latency: 40 * 3.75, downloadThroughput: kbps(10240 * 0.9), uploadThroughput: kbps(10240 * 0.9) },
-    processador: 1,
-    observacao: 'medido simulando um computador com banda larga, como o Lighthouse',
-  },
-};
 
 // O código que roda na página, montado uma vez: medição de desempenho e axe em português.
 let scripts;

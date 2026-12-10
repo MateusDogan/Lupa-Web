@@ -180,18 +180,17 @@ No painel:
 
 **Atualizar:** depois de `git pull` ou de mudar o código, rode `npm.cmd run extensao` de novo e clique em ↻ na extensão, em `chrome://extensions`. A pasta `extensao/pronta` precisa continuar no lugar.
 
-**As notas na extensão** (não há Lighthouse lá):
-- **Desempenho**: medido na própria aba (FCP, LCP, TBT, CLS), com as curvas e os pesos do Lighthouse;
+**As notas na extensão:**
+- **Desempenho**: medido na própria aba (FCP, LCP, TBT, CLS), com as curvas e os pesos do Lighthouse. Por padrão, a extensão recarrega a aba simulando um celular lento, com os mesmos números do terminal. Enquanto mede, o Chrome mostra a faixa "lupa-web começou a depurar este navegador", que some sozinha. Para medir na velocidade da sua máquina, desligue **Simular um celular lento** nas opções;
 - **Acessibilidade**: pelo axe-core, o mesmo motor que o Lighthouse usa, com os mesmos pesos;
 - **Melhores práticas** e **SEO**: pelas conferências próprias, com os pesos do Lighthouse para o que dá para conferir sem ele (HTTPS, redirecionamento, doctype, codificação e arquivos que abrem; indexação, título, descrição, texto dos links, links rastreáveis, robots.txt, `alt` e canonical).
 
 **Diferenças para o terminal:**
-- desempenho medido na sua máquina e na sua internet, sem simular um celular lento (o terminal simula);
 - Melhores práticas e SEO com menos critérios que o Lighthouse;
 - sem o vencimento do certificado;
 - só a página aberta (sem `--site`).
 
-**Privacidade:** para medir o carregamento desde o começo, a extensão liga a medição de desempenho em toda página http/https que você abre. Essa medição fica na própria aba e só é lida quando você pede a auditoria. Nada é enviado para fora: a extensão só acessa a página auditada e os endereços citados nela.
+**Privacidade:** a permissão de depuração só é usada na aba auditada, durante a medição. Para medir o carregamento desde o começo, a extensão liga a medição de desempenho em toda página http/https que você abre. Essa medição fica na própria aba e só é lida quando você pede a auditoria. Nada é enviado para fora: a extensão só acessa a página auditada e os endereços citados nela.
 
 ## Organização do código
 

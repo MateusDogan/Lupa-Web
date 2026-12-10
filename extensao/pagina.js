@@ -14,7 +14,7 @@ if (!globalThis.__qaSite) {
     // espera 3 s depois da carga, descontando o tempo que a página já está aberta
     const nav = performance.getEntriesByType('navigation')[0];
     const aberta = nav?.loadEventEnd ? performance.now() - nav.loadEventEnd : 0;
-    medir(dados, { folga: Math.max(0, 3000 - aberta) }).then((r) => {
+    medir(dados, { folga: Math.max(0, 3000 - aberta), aparelho: msg.aparelho }).then((r) => {
       r.tarde = !cedo; // o painel recarrega a aba e mede de novo
       responder(r);
     }, (e) => responder({ modo: 'navegador', erro: e.message }));

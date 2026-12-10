@@ -5,6 +5,7 @@ import { conferirPagina } from '../lib/auditoria.js';
 import * as links from '../lib/links.js';
 import { lerConfiguracoes } from './configuracoes.js';
 import { REGRAS, resumirAxe, rodarAxe } from '../lib/acessibilidade.js';
+import { APARELHOS } from '../lib/aparelhos.js';
 
 // O html-validate não roda aqui (o Chrome proíbe gerar código no service worker):
 // a validação vai para uma página isolada, hospedada num documento invisível.
@@ -29,23 +30,55 @@ async function validarHtml(html) {
   }
 }
 
+const recarregar = (tabId) => new Promise((pronto) => {
+  const ouvir = (id, info) => { if (id === tabId && info.status === 'complete') { chrome.tabs.onUpdated.removeListener(ouvir); pronto(); } };
+  chrome.tabs.onUpdated.addListener(ouvir);
+  chrome.tabs.reload(tabId, { bypassCache: true });
+});
+
+// Celular lento como o Lighthouse: pelo depurador do Chrome, aplica tela, processador e internet do
+// aparelho, recarrega a aba sem cache e mede desde o começo. Enquanto isso, o Chrome mostra a faixa
+// "lupa-web começou a depurar este navegador".
+async function medirComoCelular(tabId) {
+  const ap = APARELHOS.mobile;
+  const alvo = { tabId };
+  const enviar = (metodo, params = {}) => chrome.debugger.sendCommand(alvo, metodo, params);
+  try {
+    await chrome.debugger.attach(alvo, '1.3');
+  } catch (e) {
+    return { modo: 'mobile', proprio: true, erro: `não foi possível simular o celular (${e.message})` };
+  }
+  try {
+    await enviar('Network.enable');
+    await enviar('Network.setCacheDisabled', { cacheDisabled: true });
+    await enviar('Network.emulateNetworkConditions', ap.rede);
+    await enviar('Network.setUserAgentOverride', { userAgent: ap.agente });
+    await enviar('Emulation.setCPUThrottlingRate', { rate: ap.processador });
+    const { width, height, deviceScaleFactor, isMobile } = ap.tela;
+    await enviar('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor, mobile: isMobile });
+    await enviar('Emulation.setTouchEmulationEnabled', { enabled: true });
+    await recarregar(tabId);
+    const r = await medirUmaVez(tabId, 'mobile');
+    return r.erro ? { ...r, modo: 'mobile', proprio: true } : { ...r, modo: 'mobile', proprio: true, observacao: ap.observacao };
+  } finally {
+    await chrome.debugger.detach(alvo).catch(() => {});
+  }
+}
+
 // Pede a medição de desempenho ao content script da aba (e o injeta, se a aba é anterior à extensão).
 // Se a medição começou tarde (a página já estava aberta), recarrega a aba e mede de novo, desde o começo.
-async function medirNaAba(tabId) {
+async function medirNaAba(tabId, simularCelular) {
+  if (simularCelular) return medirComoCelular(tabId);
   const r = await medirUmaVez(tabId);
   if (!r?.tarde) return r;
-  await new Promise((pronto) => {
-    const ouvir = (id, info) => { if (id === tabId && info.status === 'complete') { chrome.tabs.onUpdated.removeListener(ouvir); pronto(); } };
-    chrome.tabs.onUpdated.addListener(ouvir);
-    chrome.tabs.reload(tabId, { bypassCache: true });
-  });
+  await recarregar(tabId);
   const nova = await medirUmaVez(tabId);
   if (nova?.tarde) nova.observacao += '; os travamentos do carregamento (TBT) não foram medidos desde o começo';
   return nova;
 }
 
-async function medirUmaVez(tabId) {
-  const pedir = () => chrome.tabs.sendMessage(tabId, { tipo: 'medir' });
+async function medirUmaVez(tabId, aparelho = 'desktop') {
+  const pedir = () => chrome.tabs.sendMessage(tabId, { tipo: 'medir', aparelho });
   try {
     return await pedir();
   } catch {
@@ -85,12 +118,12 @@ async function auditar(tabId, url) {
     resultado.links = { erro: 'a página não abriu' };
     return resultado;
   }
-  const { recusamRobos } = await lerConfiguracoes();
+  const { recusamRobos, simularCelular } = await lerConfiguracoes();
   const [conferencias, lk, [desempenho, acessibilidade]] = await Promise.all([
     conferirPagina(url, b, { validarHtml }),
     links.conferir([{ url: b.url || url, html: b.html }], recusamRobos),
     // o axe ocupa a página: roda depois da medição de desempenho, para não contar como travamento
-    medirNaAba(tabId).then(async (d) => [d, await acessibilidadeNaAba(tabId)]),
+    medirNaAba(tabId, simularCelular).then(async (d) => [d, await acessibilidadeNaAba(tabId)]),
   ]);
   Object.assign(p, conferencias);
   p.lighthouse.push(desempenho);

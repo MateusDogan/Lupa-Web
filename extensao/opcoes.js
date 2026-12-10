@@ -7,6 +7,8 @@ const salvo = () => { $('salvo').textContent = 'Salvo.'; clearTimeout(aviso); av
 
 const cfg = await lerConfiguracoes();
 $('detalhado').checked = cfg.detalhado;
+$('simularCelular').checked = cfg.simularCelular;
+$('simularCelular').addEventListener('change', async (e) => { await salvarConfiguracoes({ simularCelular: e.target.checked }); salvo(); });
 $('recusamRobos').value = cfg.recusamRobos.join('\n');
 
 $('detalhado').addEventListener('change', async (e) => { await salvarConfiguracoes({ detalhado: e.target.checked }); salvo(); });
