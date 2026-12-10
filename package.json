@@ -1,0 +1,39 @@
+{
+  "name": "qa-site",
+  "version": "1.0.0",
+  "description": "Auditoria de qualidade de sites: Lighthouse (celular e desktop), validação de HTML e conferência de links, com resumo em português.",
+  "scripts": {
+    "qa": "node qa.js"
+  },
+  "keywords": [
+    "lighthouse",
+    "qa",
+    "acessibilidade",
+    "seo",
+    "links",
+    "html"
+  ],
+  "author": "Mateus Dogan",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "chrome-launcher": "^1.2.3",
+    "html-validate": "^11.26.0",
+    "lighthouse": "^13.7.0",
+    "linkinator": "^8.1.0"
+  },
+  "bin": {
+    "qa-site": "qa.js"
+  },
+  "files": [
+    "qa.js",
+    "qa.config.exemplo.json"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MateusDogan/QA-web.git"
+  }
+}

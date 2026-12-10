@@ -1,0 +1,9 @@
+{
+  "paginas": [
+    "https://exemplo.com/",
+    "https://exemplo.com/contato.html"
+  ],
+  "aparelhos": ["mobile", "desktop"],
+  "recusamRobos": ["linkedin.com", "instagram.com"],
+  "saida": "relatorios"
+}
