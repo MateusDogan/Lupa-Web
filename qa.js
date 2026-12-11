@@ -82,7 +82,7 @@ async function main() {
           const r = await navegador.auditar(nav, p.url, modo, { execucoes: cfg.execucoes, calculo: cfg.calculo, comAxe: j === 0 },
             (k) => console.log(`Medindo ${modo === 'mobile' ? 'celular' : 'computador'} ${k}/${cfg.execucoes}: ${p.url}`));
           p.lighthouse.push(r.desempenho);
-          if (j === 0) p.acessibilidade = r.acessibilidade;
+          if (j === 0) { p.acessibilidade = r.acessibilidade; p.praticas = r.praticas; }
         }
       }
     } finally {

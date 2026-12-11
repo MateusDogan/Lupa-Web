@@ -6,6 +6,8 @@ import * as links from '../lib/links.js';
 import { lerConfiguracoes } from './configuracoes.js';
 import { REGRAS, resumirAxe, rodarAxe } from '../lib/acessibilidade.js';
 import { APARELHOS } from '../lib/aparelhos.js';
+import { ATIVAR, EVENTOS, anotar, novaColeta, imagensNaPagina, resumir } from '../lib/praticas.js';
+import { indiceDeVelocidade, lentidaoDoCelular } from '../lib/velocidade.js';
 
 // O html-validate não roda aqui (o Chrome proíbe gerar código no service worker):
 // a validação vai para uma página isolada, hospedada num documento invisível.
@@ -43,24 +45,35 @@ async function medirComoCelular(tabId) {
   const ap = APARELHOS.mobile;
   const alvo = { tabId };
   const enviar = (metodo, params = {}) => chrome.debugger.sendCommand(alvo, metodo, params);
+  let processador = ap.processador;
+  try {
+    const [{ result }] = await chrome.scripting.executeScript({ target: { tabId }, func: indiceDeVelocidade });
+    processador = lentidaoDoCelular(result);
+  } catch { /* página que não aceita scripts: fica 4x */ }
   try {
     await chrome.debugger.attach(alvo, '1.3');
   } catch (e) {
     return { modo: 'mobile', proprio: true, erro: `não foi possível simular o celular (${e.message})` };
   }
+  const coleta = novaColeta();
+  const ouvir = (fonte, metodo, params) => { if (fonte.tabId === tabId && EVENTOS.includes(metodo)) anotar(metodo, params, coleta); };
+  chrome.debugger.onEvent.addListener(ouvir);
   try {
+    for (const m of ATIVAR) await enviar(m);
     await enviar('Network.enable');
     await enviar('Network.setCacheDisabled', { cacheDisabled: true });
     await enviar('Network.emulateNetworkConditions', ap.rede);
     await enviar('Network.setUserAgentOverride', { userAgent: ap.agente });
-    await enviar('Emulation.setCPUThrottlingRate', { rate: ap.processador });
+    await enviar('Emulation.setCPUThrottlingRate', { rate: processador });
     const { width, height, deviceScaleFactor, isMobile } = ap.tela;
     await enviar('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor, mobile: isMobile });
     await enviar('Emulation.setTouchEmulationEnabled', { enabled: true });
     await recarregar(tabId);
     const r = await medirUmaVez(tabId, 'mobile');
-    return r.erro ? { ...r, modo: 'mobile', proprio: true } : { ...r, modo: 'mobile', proprio: true, observacao: ap.observacao };
+    r.praticas = resumir(coleta, await imagensDaAba(tabId));
+    return r.erro ? { ...r, modo: 'mobile', proprio: true } : { ...r, modo: 'mobile', proprio: true, observacao: ap.observacao.replace('4x', `${processador}x`.replace('.', ',')), processador };
   } finally {
+    chrome.debugger.onEvent.removeListener(ouvir);
     await chrome.debugger.detach(alvo).catch(() => {});
   }
 }
@@ -69,12 +82,22 @@ async function medirComoCelular(tabId) {
 // Se a medição começou tarde (a página já estava aberta), recarrega a aba e mede de novo, desde o começo.
 async function medirNaAba(tabId, simularCelular) {
   if (simularCelular) return medirComoCelular(tabId);
-  const r = await medirUmaVez(tabId);
-  if (!r?.tarde) return r;
-  await recarregar(tabId);
-  const nova = await medirUmaVez(tabId);
-  if (nova?.tarde) nova.observacao += '; os travamentos do carregamento (TBT) não foram medidos desde o começo';
-  return nova;
+  let r = await medirUmaVez(tabId);
+  if (r?.tarde) {
+    await recarregar(tabId);
+    r = await medirUmaVez(tabId);
+    if (r?.tarde) r.observacao += '; os travamentos do carregamento (TBT) não foram medidos desde o começo';
+  }
+  // sem o depurador não há acesso ao console: só as imagens
+  if (!r.erro) r.praticas = resumir(null, await imagensDaAba(tabId));
+  return r;
+}
+
+async function imagensDaAba(tabId) {
+  try {
+    const [{ result }] = await chrome.scripting.executeScript({ target: { tabId }, func: imagensNaPagina });
+    return result;
+  } catch { return null; }
 }
 
 async function medirUmaVez(tabId, aparelho = 'desktop') {
@@ -128,6 +151,8 @@ async function auditar(tabId, url) {
   Object.assign(p, conferencias);
   p.lighthouse.push(desempenho);
   p.acessibilidade = acessibilidade;
+  p.praticas = desempenho.praticas || null;
+  delete desempenho.praticas;
   resultado.links = lk;
   return resultado;
 }

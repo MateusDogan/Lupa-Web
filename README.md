@@ -76,7 +76,11 @@ Por padrão, o terminal abre o Chrome e carrega a página com a mesma lentidão 
 | 📱 Celular | 412 px (Moto G Power) | 4x mais lento | 4G lenta: 150 ms, 1,6 Mbit/s |
 | 🖥️ Computador | 1350 px | normal | banda larga: 40 ms, 10 Mbit/s |
 
-A lentidão é aplicada de verdade, como no modo `devtools` do Lighthouse. O Lighthouse padrão faz diferente: carrega rápido e *calcula* como seria num celular lento, o que costuma dar notas mais altas. No site do IGA, por exemplo: medição própria 66 no celular, Lighthouse em modo `devtools` 63 a 70, Lighthouse padrão 100.
+A lentidão é aplicada de verdade, como no modo `devtools` do Lighthouse. O Lighthouse padrão faz diferente: carrega rápido e *calcula* como seria num celular lento, o que pode dar notas mais altas.
+
+Para as notas serem estáveis e justas:
+- antes de medir, a página é carregada uma vez sem contar (aquecimento), para a busca do endereço e as conexões não pesarem só na primeira medição;
+- a velocidade do processador é medida como o Lighthouse faz. Num computador fraco, a lentidão de 4x diminui na mesma proporção, para não punir a página pelo computador.
 
 Use `--lighthouse` quando quiser a nota oficial do Lighthouse e os relatórios HTML completos dele.
 
@@ -138,7 +142,7 @@ O site não consegue corrigir:
 Cada problema vai para a sua categoria, venha do Lighthouse ou das conferências próprias:
 - **Desempenho**: métricas abaixo do verde, sugestões do Lighthouse com economia estimada, compressão, cache, imagens sem tamanho;
 - **Acessibilidade**: o que o Lighthouse reprova (contraste, rótulos, nomes de botões...), imagens sem `alt`, h1 e ordem dos títulos;
-- **Melhores práticas**: HTTPS, redirecionamento de http para https, certificado, `<!doctype>`, codificação, erros de HTML, arquivos que não abrem, cabeçalhos de segurança;
+- **Melhores práticas**: HTTPS, redirecionamento de http para https, certificado, `<!doctype>`, codificação, erros de HTML, arquivos que não abrem, cabeçalhos de segurança e, com a página aberta no Chrome, erros no console, recursos descontinuados, problemas apontados pelo Chrome e imagens distorcidas ou em baixa resolução;
 - **SEO**: título, descrição, canonical, Open Graph, robots.txt, sitemap, schema.org, texto dos links.
 
 Quando o Lighthouse e uma conferência própria apontam a mesma coisa, fica só a própria, que diz qual arquivo ou texto corrigir. Itens que valem para o site todo aparecem uma vez só, em "Todo o site". Para ver tudo, inclusive o que está certo, use `"detalhado": true`. O `resultado.json` sempre traz tudo.
@@ -185,10 +189,10 @@ O painel mostra as quatro notas e, embaixo, só o que pede ação: erros (ponto 
 **As notas na extensão:**
 - **Desempenho**: medido na própria aba (FCP, LCP, TBT, CLS), com as curvas e os pesos do Lighthouse. Com **Simular mobile** ligado (o padrão), a extensão recarrega a aba com tela de celular, processador 4x mais lento e internet 4G lenta, os mesmos números do terminal. Enquanto mede, o Chrome mostra a faixa "lupa-web começou a depurar este navegador"; ela é obrigatória e some sozinha. Desligado, mede na velocidade da sua máquina;
 - **Acessibilidade**: pelo axe-core, o mesmo motor que o Lighthouse usa, com os mesmos pesos;
-- **Melhores práticas** e **SEO**: pelas conferências próprias, com os pesos do Lighthouse para o que dá para conferir sem ele (HTTPS, redirecionamento, doctype, codificação e arquivos que abrem; indexação, título, descrição, texto dos links, links rastreáveis, robots.txt, `alt` e canonical).
+- **Melhores práticas** e **SEO**: pelas conferências próprias, com os pesos do Lighthouse para o que dá para conferir sem ele (HTTPS, redirecionamento, doctype, codificação, arquivos que abrem, erros no console, recursos descontinuados, problemas apontados pelo Chrome, proporção e resolução das imagens; indexação, título, descrição, texto dos links, links rastreáveis, robots.txt, `alt` e canonical).
 
 **Diferenças para o terminal:**
-- Melhores práticas e SEO com menos critérios que o Lighthouse;
+- Melhores práticas e SEO com menos critérios que o Lighthouse (erros no console, recursos descontinuados e problemas do Chrome só com **Simular mobile** ligado);
 - sem o vencimento do certificado;
 - só a página aberta (sem `--site`).
 

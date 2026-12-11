@@ -13,6 +13,8 @@ import * as esbuild from 'esbuild';
 import { REGRAS, resumirAxe, rodarAxe } from '../lib/acessibilidade.js';
 import { combinar } from '../lib/util.js';
 import { APARELHOS } from '../lib/aparelhos.js';
+import { ATIVAR, EVENTOS, anotar, novaColeta, imagensNaPagina, resumir } from '../lib/praticas.js';
+import { indiceDeVelocidade, lentidaoDoCelular } from '../lib/velocidade.js';
 
 const require = createRequire(import.meta.url);
 
@@ -40,7 +42,7 @@ async function abrir(caminho) {
 }
 
 // Uma carga da página: perfil limpo (sem cache), com a lentidão do aparelho.
-async function medirUmaVez(navegador, url, modo, { comAxe }) {
+async function medirUmaVez(navegador, url, modo, { comAxe, processador }) {
   const ap = APARELHOS[modo];
   const contexto = await navegador.createBrowserContext();
   try {
@@ -50,15 +52,23 @@ async function medirUmaVez(navegador, url, modo, { comAxe }) {
     const cdp = await pagina.createCDPSession();
     await cdp.send('Network.enable');
     await cdp.send('Network.emulateNetworkConditions', ap.rede);
-    await cdp.send('Emulation.setCPUThrottlingRate', { rate: ap.processador });
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: processador });
     await pagina.evaluateOnNewDocument(scripts.medidor);
+    // erros, recursos descontinuados e problemas que o Chrome aponta, só na carga que também roda o axe
+    const coleta = comAxe ? novaColeta() : null;
+    if (coleta) {
+      for (const m of ATIVAR) await cdp.send(m);
+      for (const ev of EVENTOS) cdp.on(ev, (p) => anotar(ev, p, coleta));
+    }
 
     const resposta = await pagina.goto(url, { waitUntil: 'load', timeout: 120000 });
     if (resposta && !resposta.ok()) return { erro: `a página respondeu ${resposta.status()}` };
     const r = await pagina.evaluate((aparelho) => globalThis.__lupaMedir(globalThis.__lupaDados, { aparelho }), modo);
 
     let acessibilidade = null;
+    let praticas = null;
     if (comAxe) {
+      praticas = resumir(coleta, await pagina.evaluate(imagensNaPagina).catch(() => null));
       // sem a lentidão, para não demorar à toa (o resultado do axe não depende dela)
       await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
       try {
@@ -68,7 +78,7 @@ async function medirUmaVez(navegador, url, modo, { comAxe }) {
         acessibilidade = { erro: `não foi possível conferir (${e.message})` };
       }
     }
-    return { ...r, acessibilidade };
+    return { ...r, acessibilidade, praticas };
   } catch (e) {
     return { erro: e.message.split('\n')[0] };
   } finally {
@@ -76,17 +86,30 @@ async function medirUmaVez(navegador, url, modo, { comAxe }) {
   }
 }
 
+// Índice de velocidade do processador desta máquina (medido uma vez, numa página em branco).
+let indice;
+async function velocidade(navegador) {
+  if (indice !== undefined) return indice;
+  const pagina = await navegador.newPage();
+  try { indice = await pagina.evaluate(indiceDeVelocidade); } catch { indice = null; } finally { await pagina.close(); }
+  return indice;
+}
+
 // Mede n vezes e combina (mediana ou média), como o terminal faz com o Lighthouse.
 // O axe roda só na primeira carga: devolve { desempenho, acessibilidade }.
 async function auditar(navegador, url, modo, { execucoes: n, calculo, comAxe }, aoRodar = () => {}) {
+  const processador = modo === 'mobile' ? lentidaoDoCelular(await velocidade(navegador)) : APARELHOS[modo].processador;
+  // aquecimento: a primeira carga paga a busca do endereço (DNS) e as conexões; não conta
+  await medirUmaVez(navegador, url, modo, { comAxe: false, processador: 1 });
   const execs = [];
   for (let k = 1; k <= n; k++) {
     aoRodar(k);
-    execs.push(await medirUmaVez(navegador, url, modo, { comAxe: comAxe && k === 1 }));
+    execs.push(await medirUmaVez(navegador, url, modo, { comAxe: comAxe && k === 1, processador }));
   }
   const acessibilidade = execs[0].acessibilidade ?? null;
+  const praticas = execs[0].praticas ?? null;
   const ok = execs.filter((e) => !e.erro);
-  if (!ok.length) return { desempenho: { modo, proprio: true, erro: execs[execs.length - 1].erro }, acessibilidade };
+  if (!ok.length) return { desempenho: { modo, proprio: true, erro: execs[execs.length - 1].erro }, acessibilidade, praticas };
 
   const valores = ok.map((e) => e.notas[0].nota).filter((x) => x !== null);
   const metricas = ok[0].metricas.map((m) => {
@@ -96,12 +119,14 @@ async function auditar(navegador, url, modo, { execucoes: n, calculo, comAxe }, 
   return {
     desempenho: {
       modo, proprio: true,
-      observacao: APARELHOS[modo].observacao,
+      observacao: APARELHOS[modo].observacao.replace('4x', `${processador}x`.replace('.', ',')),
+      processador,
       execucoes: { total: n, ok: ok.length, calculo },
       notas: [{ id: 'performance', titulo: 'Desempenho', nota: valores.length ? Math.round(combinar(valores, calculo)) : null, valores }],
       metricas, problemas: [],
     },
     acessibilidade,
+    praticas,
   };
 }
 

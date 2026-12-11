@@ -3,6 +3,13 @@
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
 
+## 2.5.0
+
+- Notas mais estáveis: uma carga de aquecimento antes de medir (no IGA, o mobile foi de 58–68 para 95, igual nas três execuções).
+- A lentidão do processador se ajusta ao computador, medido como o Lighthouse (BenchmarkIndex).
+- Melhores práticas com os critérios do Lighthouse que precisam do Chrome: erros no console, recursos descontinuados, problemas apontados pelo Chrome, proporção e resolução das imagens.
+- Arquivos baixados uma vez só, compartilhados entre a conferência de arquivos e a de links; âncoras calculadas uma vez por página.
+
 ## 2.4.0
 
 - Extensão: interruptor "Simular mobile" na tela inicial e no cabeçalho, sem precisar abrir as opções.
