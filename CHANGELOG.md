@@ -3,72 +3,30 @@
 Versões seguem o [versionamento semântico](https://semver.org/lang/pt-BR/).
 
 
-## 2.5.0
-
-- Notas mais estáveis: uma carga de aquecimento antes de medir (no IGA, o mobile foi de 58–68 para 95, igual nas três execuções).
-- A lentidão do processador se ajusta ao computador, medido como o Lighthouse (BenchmarkIndex).
-- Melhores práticas com os critérios do Lighthouse que precisam do Chrome: erros no console, recursos descontinuados, problemas apontados pelo Chrome, proporção e resolução das imagens.
-- Arquivos baixados uma vez só, compartilhados entre a conferência de arquivos e a de links; âncoras calculadas uma vez por página.
-
-## 2.4.0
-
-- Extensão: interruptor "Simular mobile" na tela inicial e no cabeçalho, sem precisar abrir as opções.
-- Tela inicial redesenhada: ícone, uma linha sobre o que é conferido e o botão de auditar.
-
-## 2.3.0
-
-- Painel da extensão redesenhado: sem cartões, emojis e legenda; notas menores, endereço no cabeçalho e downloads no rodapé.
-- Mais texto só no que pede ação: erros e avisos têm título e explicação; informações ficam discretas ou recolhidas.
-- Categoria sem problema aparece só na nota; quando nada pede ação, uma linha só.
-
-## 2.2.0
-
-- Extensão: simula um celular lento como o terminal (tela de celular, processador 4x mais lento e internet 4G lenta), pelo depurador do Chrome. Pode ser desligado nas opções.
-- As condições de cada aparelho ficam em `lib/aparelhos.js`, usadas pelo terminal e pela extensão.
-
-## 2.1.1
-
-- Extensão: se a página já estava aberta antes da extensão, ela recarrega a aba e mede desde o começo, em vez de pedir para recarregar.
-- Aviso de desempenho da extensão mais curto.
-
-## 2.1.0
-
-- O terminal usa o mesmo código da extensão: desempenho medido no Chrome e acessibilidade pelo axe-core, sem Lighthouse.
-- Celular lento simulado como o Lighthouse: tela de 412 px, processador 4x mais lento e internet 4G lenta; computador com banda larga.
-- `--lighthouse` (ou `"lighthouse": true`) volta a usar o Lighthouse, com os relatórios HTML completos.
-- A medição própria espera os links e as conferências terminarem, para não disputar a internet.
-
-## 2.0.5
-
-- Ícone igual em todo lugar: só a lupa azul, também na lista de extensões e no README. Um desenho só, em `extensao/icones/icone.svg`.
-
-## 2.0.4
-
-- Ícone mais visível na barra do Chrome: em 16 e 32 px, só a lupa, grande e com traço grosso (`extensao/icones/icone-pequeno.svg`); o desenho com o anel continua em 48 e 128 px.
-- README com o ícone.
-
-## 2.0.3
-
-- Ícone novo: lupa azul dentro de um anel azul em 4 partes (as 4 notas), com fundo transparente.
-
-## 2.0.2
-
-- Ícone redesenhado: fundo transparente, lupa no centro e círculo de nota maior e mais fino.
-
-## 2.0.1
-
-- Ícone próprio da extensão (barra do Chrome, `chrome://extensions` e topo do painel), desenhado em `extensao/icones/icone.svg`. Para gerar os PNGs de novo depois de mudar o desenho: `npm.cmd run icones`.
-
 ## 2.0.0
 
-- **Resumo no formato do Lighthouse**: tabela com as notas de Desempenho, Acessibilidade, Melhores práticas e SEO (celular e computador) e, embaixo, só as categorias com algo a corrigir. Os problemas do Lighthouse e das conferências próprias ficam juntos na categoria certa, sem repetição. A seção "Site" virou "Todo o site".
-- **Extensão com design novo**: notas em círculos como no Lighthouse, um cartão por categoria com problemas e "Sem problemas" para o resto.
-- **Extensão com as quatro notas**: acessibilidade pelo axe-core (o motor do Lighthouse, com os mesmos pesos); Melhores práticas e SEO pelas conferências próprias, com os pesos do Lighthouse.
-- Sem Chrome, o terminal também mostra as notas próprias de Melhores práticas e SEO.
-- Conferências novas: `<!doctype html>`, codificação de caracteres, redirecionamento de http para https, links com texto genérico ("clique aqui") e links que os buscadores não conseguem seguir.
-- Cada item das conferências tem um `id` no `resultado.json`.
-- O TBT medido na aba só conta o carregamento (até 5 s depois da carga).
-- axe-core como dependência de desenvolvimento (vai só dentro da extensão). A extensão é montada compactada (minificada).
+Primeira versão para distribuir, com um motor de medição próprio no terminal e na extensão. Junta o que foi desenvolvido depois da 1.9.0.
+
+**Motor próprio, o mesmo no terminal e na extensão**
+- Desempenho medido no Chrome com as curvas e os pesos do Lighthouse: FCP, LCP, TBT, CLS e Speed Index (calculado a partir de capturas da tela, como o Lighthouse).
+- Mobile simulado como o Lighthouse: tela de 412 px, processador 4x mais lento e internet 4G lenta; computador com banda larga. A lentidão do processador se ajusta ao computador (BenchmarkIndex).
+- Uma carga de aquecimento antes de medir, para a primeira conexão com o site não pesar na nota.
+- Acessibilidade pelo axe-core, o motor do Lighthouse, com os mesmos pesos.
+- Melhores práticas e SEO pelas conferências próprias, com os pesos do Lighthouse. Com o Chrome aberto, também erros no console, recursos descontinuados, problemas apontados pelo Chrome e proporção e resolução das imagens.
+- `--lighthouse` (ou `"lighthouse": true`) usa o próprio Lighthouse, com os relatórios HTML completos.
+
+**Resumo no formato do Lighthouse**
+- As quatro notas e, embaixo, só as categorias com algo a corrigir. Problemas do Lighthouse e das conferências próprias ficam juntos, sem repetição; o que vale para o site todo aparece uma vez, em "Todo o site".
+- Conferências novas: `<!doctype html>`, codificação, redirecionamento de http para https, links com texto genérico e links que os buscadores não conseguem seguir. Cada item tem um `id` no `resultado.json`.
+
+**Extensão do Chrome**
+- Painel redesenhado: notas no topo e, embaixo, só erros e avisos com uma explicação curta; informações discretas ou recolhidas.
+- Interruptor "Simular mobile" na tela inicial e no cabeçalho, pelo depurador do Chrome.
+- Se a página já estava aberta, a extensão recarrega a aba e mede desde o começo.
+- Ícone próprio: uma lupa azul.
+
+**Desempenho da ferramenta**
+- Arquivos baixados uma vez só, compartilhados entre a conferência de arquivos e a de links; HTML lido uma vez; âncoras calculadas uma vez por página.
 
 ## 1.9.0
 

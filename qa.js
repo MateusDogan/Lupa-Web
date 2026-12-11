@@ -65,7 +65,7 @@ async function main() {
       }
       return;
     }
-    // a medição própria espera as outras frentes, para os downloads delas não disputarem a internet
+    // a medição espera as outras frentes: em paralelo, os downloads delas deixaram as notas instáveis
     await Promise.all([frenteLinks, frenteConferencias]);
     let nav;
     try {

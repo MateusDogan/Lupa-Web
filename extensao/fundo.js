@@ -7,6 +7,8 @@ import { lerConfiguracoes } from './configuracoes.js';
 import { REGRAS, resumirAxe, rodarAxe } from '../lib/acessibilidade.js';
 import { APARELHOS } from '../lib/aparelhos.js';
 import { ATIVAR, EVENTOS, anotar, novaColeta, imagensNaPagina, resumir } from '../lib/praticas.js';
+import { histogramas, speedIndex } from '../lib/speedindex.js';
+import { comSpeedIndex } from '../lib/desempenho.js';
 import { indiceDeVelocidade, lentidaoDoCelular } from '../lib/velocidade.js';
 
 // O html-validate não roda aqui (o Chrome proíbe gerar código no service worker):
@@ -41,22 +43,30 @@ const recarregar = (tabId) => new Promise((pronto) => {
 // Celular lento como o Lighthouse: pelo depurador do Chrome, aplica tela, processador e internet do
 // aparelho, recarrega a aba sem cache e mede desde o começo. Enquanto isso, o Chrome mostra a faixa
 // "lupa-web começou a depurar este navegador".
+let indice; // medido uma vez por sessão do service worker
 async function medirComoCelular(tabId) {
   const ap = APARELHOS.mobile;
   const alvo = { tabId };
   const enviar = (metodo, params = {}) => chrome.debugger.sendCommand(alvo, metodo, params);
   let processador = ap.processador;
-  try {
-    const [{ result }] = await chrome.scripting.executeScript({ target: { tabId }, func: indiceDeVelocidade });
-    processador = lentidaoDoCelular(result);
-  } catch { /* página que não aceita scripts: fica 4x */ }
+  // velocidade do processador medida aqui, no service worker: a aba auditada pode estar ocupada com a própria página
+  indice ??= indiceDeVelocidade();
+  processador = lentidaoDoCelular(indice);
   try {
     await chrome.debugger.attach(alvo, '1.3');
   } catch (e) {
     return { modo: 'mobile', proprio: true, erro: `não foi possível simular o celular (${e.message})` };
   }
   const coleta = novaColeta();
-  const ouvir = (fonte, metodo, params) => { if (fonte.tabId === tabId && EVENTOS.includes(metodo)) anotar(metodo, params, coleta); };
+  const capturas = []; // capturas da tela durante a carga, para o Speed Index
+  const ouvir = (fonte, metodo, params) => {
+    if (fonte.tabId !== tabId) return;
+    if (EVENTOS.includes(metodo)) anotar(metodo, params, coleta);
+    else if (metodo === 'Page.screencastFrame') {
+      capturas.push({ t: params.metadata.timestamp * 1000, jpeg: params.data });
+      enviar('Page.screencastFrameAck', { sessionId: params.sessionId }).catch(() => {});
+    }
+  };
   chrome.debugger.onEvent.addListener(ouvir);
   try {
     for (const m of ATIVAR) await enviar(m);
@@ -68,8 +78,17 @@ async function medirComoCelular(tabId) {
     const { width, height, deviceScaleFactor, isMobile } = ap.tela;
     await enviar('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor, mobile: isMobile });
     await enviar('Emulation.setTouchEmulationEnabled', { enabled: true });
+    await enviar('Page.enable');
+    await enviar('Page.startScreencast', { format: 'jpeg', quality: 40, maxWidth: 240, maxHeight: 480 });
     await recarregar(tabId);
-    const r = await medirUmaVez(tabId, 'mobile');
+    let r = await medirUmaVez(tabId, 'mobile');
+    await enviar('Page.stopScreencast').catch(() => {});
+    if (!r.erro) {
+      try {
+        const [{ result: inicio }] = await chrome.scripting.executeScript({ target: { tabId }, func: () => performance.timeOrigin });
+        r = comSpeedIndex(r, speedIndex(await histogramas(capturas), inicio, r.metricas?.find((m) => m.id === 'first-contentful-paint')?.valor), 'mobile');
+      } catch { /* sem Speed Index: a nota usa as outras métricas */ }
+    }
     r.praticas = resumir(coleta, await imagensDaAba(tabId));
     return r.erro ? { ...r, modo: 'mobile', proprio: true } : { ...r, modo: 'mobile', proprio: true, observacao: ap.observacao.replace('4x', `${processador}x`.replace('.', ',')), processador };
   } finally {

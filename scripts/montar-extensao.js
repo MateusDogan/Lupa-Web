@@ -1,8 +1,10 @@
 // Monta a extensão em extensao/pronta/, a pasta que se carrega no Chrome
 // (chrome://extensions → Modo do desenvolvedor → Carregar sem compactação).
+// Com --zip, também gera dist/lupa-web-extensao-<versão>.zip, para distribuir.
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { zipar } from './zip.js';
 
 const raiz = fileURLToPath(new URL('../', import.meta.url));
 const fonte = `${raiz}extensao/`;
@@ -26,3 +28,9 @@ fs.mkdirSync(`${saida}icones`, { recursive: true });
 for (const f of fs.readdirSync(`${fonte}icones`).filter((x) => x.endsWith('.png'))) fs.copyFileSync(`${fonte}icones/${f}`, `${saida}icones/${f}`);
 
 console.log(`Extensão ${version} montada em ${saida}`);
+
+if (process.argv.includes('--zip')) {
+  const zip = `${raiz}dist/lupa-web-extensao-${version}.zip`;
+  zipar(saida, zip);
+  console.log(`Pacote: ${zip}`);
+}

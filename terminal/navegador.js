@@ -12,6 +12,8 @@ import puppeteer from 'puppeteer-core';
 import * as esbuild from 'esbuild';
 import { REGRAS, resumirAxe, rodarAxe } from '../lib/acessibilidade.js';
 import { combinar } from '../lib/util.js';
+import { histogramas, speedIndex } from '../lib/speedindex.js';
+import { comSpeedIndex } from '../lib/desempenho.js';
 import { APARELHOS } from '../lib/aparelhos.js';
 import { ATIVAR, EVENTOS, anotar, novaColeta, imagensNaPagina, resumir } from '../lib/praticas.js';
 import { indiceDeVelocidade, lentidaoDoCelular } from '../lib/velocidade.js';
@@ -42,7 +44,7 @@ async function abrir(caminho) {
 }
 
 // Uma carga da página: perfil limpo (sem cache), com a lentidão do aparelho.
-async function medirUmaVez(navegador, url, modo, { comAxe, processador }) {
+async function medirUmaVez(navegador, url, modo, { comAxe, processador, aquecimento = false }) {
   const ap = APARELHOS[modo];
   const contexto = await navegador.createBrowserContext();
   try {
@@ -61,9 +63,23 @@ async function medirUmaVez(navegador, url, modo, { comAxe, processador }) {
       for (const ev of EVENTOS) cdp.on(ev, (p) => anotar(ev, p, coleta));
     }
 
+    // capturas da tela durante a carga, para o Speed Index
+    const capturas = [];
+    cdp.on('Page.screencastFrame', (f) => {
+      capturas.push({ t: f.metadata.timestamp * 1000, jpeg: f.data });
+      cdp.send('Page.screencastFrameAck', { sessionId: f.sessionId }).catch(() => {});
+    });
+    await cdp.send('Page.enable');
+    await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 40, maxWidth: 240, maxHeight: 480 });
+
     const resposta = await pagina.goto(url, { waitUntil: 'load', timeout: 120000 });
     if (resposta && !resposta.ok()) return { erro: `a página respondeu ${resposta.status()}` };
-    const r = await pagina.evaluate((aparelho) => globalThis.__lupaMedir(globalThis.__lupaDados, { aparelho }), modo);
+    let r = await pagina.evaluate((aparelho) => globalThis.__lupaMedir(globalThis.__lupaDados, { aparelho }), modo);
+    await cdp.send('Page.stopScreencast').catch(() => {});
+    if (!aquecimento) {
+      const inicio = await pagina.evaluate(() => performance.timeOrigin);
+      r = comSpeedIndex(r, speedIndex(await calcular(navegador, capturas), inicio, r.metricas?.find((m) => m.id === 'first-contentful-paint')?.valor), modo);
+    }
 
     let acessibilidade = null;
     let praticas = null;
@@ -86,6 +102,13 @@ async function medirUmaVez(navegador, url, modo, { comAxe, processador }) {
   }
 }
 
+// Histogramas das capturas, calculados numa página em branco (o Node não decodifica JPEG sozinho)
+async function calcular(navegador, capturas) {
+  if (!capturas.length) return [];
+  const pagina = await navegador.newPage();
+  try { return await pagina.evaluate(histogramas, capturas); } catch { return []; } finally { await pagina.close(); }
+}
+
 // Índice de velocidade do processador desta máquina (medido uma vez, numa página em branco).
 let indice;
 async function velocidade(navegador) {
@@ -100,7 +123,7 @@ async function velocidade(navegador) {
 async function auditar(navegador, url, modo, { execucoes: n, calculo, comAxe }, aoRodar = () => {}) {
   const processador = modo === 'mobile' ? lentidaoDoCelular(await velocidade(navegador)) : APARELHOS[modo].processador;
   // aquecimento: a primeira carga paga a busca do endereço (DNS) e as conexões; não conta
-  await medirUmaVez(navegador, url, modo, { comAxe: false, processador: 1 });
+  await medirUmaVez(navegador, url, modo, { comAxe: false, processador: 1, aquecimento: true });
   const execs = [];
   for (let k = 1; k <= n; k++) {
     aoRodar(k);

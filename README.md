@@ -76,7 +76,7 @@ Por padrão, o terminal abre o Chrome e carrega a página com a mesma lentidão 
 | 📱 Celular | 412 px (Moto G Power) | 4x mais lento | 4G lenta: 150 ms, 1,6 Mbit/s |
 | 🖥️ Computador | 1350 px | normal | banda larga: 40 ms, 10 Mbit/s |
 
-A lentidão é aplicada de verdade, como no modo `devtools` do Lighthouse. O Lighthouse padrão faz diferente: carrega rápido e *calcula* como seria num celular lento, o que pode dar notas mais altas.
+A lentidão é aplicada de verdade, como no modo `devtools` do Lighthouse.
 
 Para as notas serem estáveis e justas:
 - antes de medir, a página é carregada uma vez sem contar (aquecimento), para a busca do endereço e as conexões não pesarem só na primeira medição;
@@ -165,7 +165,15 @@ Quando uma métrica não está verde, ela aparece explicada:
 
 Uma versão da auditoria que roda direto no Chrome, na página aberta, com o mesmo código do terminal.
 
-**Instalar** (sem publicar na loja):
+**Instalar pelo .zip** (sem Node e sem baixar o código):
+
+1. Baixe `lupa-web-extensao-2.0.0.zip` na página de [versões do lupa-web](https://github.com/MateusDogan/Lupa-Web/releases) e descompacte numa pasta que vai ficar no lugar (por exemplo, `Documentos\lupa-web`).
+2. No Chrome, abra `chrome://extensions` e ligue o **Modo do desenvolvedor**, no canto superior direito.
+3. Clique em **Carregar sem compactação** e escolha a pasta descompactada.
+
+Para atualizar, baixe o .zip novo, descompacte por cima da mesma pasta e clique em ↻ na extensão.
+
+**Instalar a partir do código** (para quem vai mexer nele):
 
 1. Na pasta do lupa-web, monte a extensão:
    ```powershell
@@ -185,6 +193,8 @@ O painel mostra as quatro notas e, embaixo, só o que pede ação: erros (ponto 
 - **⚙ (opções)**: simular mobile, resumo detalhado e os sites que recusam robôs, como no `qa.config.json`. Valem na hora, inclusive para o relatório já aberto.
 
 **Atualizar:** depois de `git pull` ou de mudar o código, rode `npm.cmd run extensao` de novo e clique em ↻ na extensão, em `chrome://extensions`. A pasta `extensao/pronta` precisa continuar no lugar.
+
+`npm.cmd run pacote` monta a extensão e gera `dist/lupa-web-extensao-<versão>.zip`, o arquivo que vai na página de versões.
 
 **As notas na extensão:**
 - **Desempenho**: medido na própria aba (FCP, LCP, TBT, CLS), com as curvas e os pesos do Lighthouse. Com **Simular mobile** ligado (o padrão), a extensão recarrega a aba com tela de celular, processador 4x mais lento e internet 4G lenta, os mesmos números do terminal. Enquanto mede, o Chrome mostra a faixa "lupa-web começou a depurar este navegador"; ela é obrigatória e some sozinha. Desligado, mede na velocidade da sua máquina;

@@ -1,10 +1,11 @@
 {
   "name": "lupa-web",
-  "version": "2.5.0",
+  "version": "2.0.0",
   "description": "Auditoria de qualidade de sites: Lighthouse, HTML, SEO, redes sociais, segurança, conteúdo, arquivos e links, com resumo em português.",
   "scripts": {
     "qa": "node qa.js",
     "extensao": "node scripts/montar-extensao.js",
+    "pacote": "node scripts/montar-extensao.js --zip",
     "icones": "node scripts/gerar-icones.js"
   },
   "keywords": [
